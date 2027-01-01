@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Slit-Scan v2</title>
+<style>
+  :root{
+    --ink:#101418; --panel:#181e24; --line:#2b333b;
+    --paper:#ece8df; --dim:#8b949c; --beam:#6fe3d6; --record:#ff5f45;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--paper)}
+  body{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.5;padding:18px}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;
+    border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+  h1{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;
+    font-size:clamp(18px,3vw,26px);letter-spacing:-.02em;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--beam)}
+  .readouts{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+  .readout{display:flex;flex-direction:column}
+  .readout .k{font-size:9px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+  .readout .v{font-size:14px;font-variant-numeric:tabular-nums}
+  .readout .v.rec{color:var(--record)}
+  .readout .v.ok{color:var(--beam)}
+
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.panels{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);background:var(--panel)}
+  .panel h2{font-size:9px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--dim);padding:7px 10px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:8px}
+  .panel h2 span{color:var(--paper)}
+  .canvas-wrap{position:relative;width:100%;overflow:hidden}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #work{cursor:grab}
+  #work.dragging{cursor:grabbing}
+  .checker{background:repeating-conic-gradient(#20262c 0% 25%, #171c21 0% 50%) 0 0/16px 16px}
+  .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    text-align:center;color:var(--dim);padding:18px;pointer-events:none;font-size:11.5px}
+  .rail{position:relative;height:5px;background:#0b0e11;border-top:1px solid var(--line)}
+  .rail .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--beam);opacity:.35}
+  .rail .head{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--beam);
+    box-shadow:0 0 10px 2px rgba(111,227,214,.65);left:0%}
+
+  .controls{margin-top:16px;border:1px solid var(--line);background:var(--panel);
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));
+    gap:12px 20px;padding:12px 14px 14px}
+  .ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:9px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+  .ctrl label output{color:var(--paper);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--beam);height:18px}
+  select,button{font:inherit;color:var(--paper);background:#0b0e11;border:1px solid var(--line);
+    padding:6px 9px;width:100%;cursor:pointer}
+  select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--beam);outline-offset:2px}
+  .check{display:flex;align-items:center;gap:8px;padding-top:14px}
+  .check input{width:14px;height:14px;accent-color:var(--beam)}
+  .check span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+  .actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .actions button{width:auto;padding:8px 14px;letter-spacing:.05em}
+  .actions button.primary{background:var(--beam);color:#08211e;border-color:var(--beam);font-weight:700}
+  .actions button.primary[data-scanning="1"]{background:var(--record);border-color:var(--record);color:#2a0d07}
+  .actions button:disabled{opacity:.4;cursor:not-allowed}
+  footer{margin-top:12px;color:var(--dim);font-size:10.5px;max-width:100ch}
+  footer kbd{border:1px solid var(--line);padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratório de <em>Slit-Scan</em> <span style="font-size:.6em;color:var(--dim)">v2</span></h1>
+  <div class="readouts">
+    <div class="readout"><span class="k">Estado</span><span class="v" id="rState">pronto</span></div>
+    <div class="readout"><span class="k">Progresso</span><span class="v" id="rPct">0%</span></div>
+    <div class="readout"><span class="k">Rotação</span><span class="v" id="rAng">0°</span></div>
+    <div class="readout"><span class="k">Escala</span><span class="v" id="rZoom">100%</span></div>
+  </div>
+</header>
+
+<div class="panels">
+  <section class="panel">
+    <h2>Mesa do scanner <span>arrasta · Shift+arrasta roda · 2 dedos: zoom+rotação</span></h2>
+    <div class="canvas-wrap" id="wrapWork">
+      <canvas id="work" aria-label="Mesa do scanner: imagem de origem"></canvas>
+      <div class="hint" id="hint">Carrega uma imagem (ou usa a imagem de teste).<br>Move-a e roda-a antes ou durante o varrimento.</div>
+    </div>
+    <div class="rail"><div class="fill" id="railFill"></div><div class="head" id="railHead"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Resultado <span>PNG transparente · JPEG</span></h2>
+    <div class="canvas-wrap checker" id="wrapOut">
+      <canvas id="out" aria-label="Resultado do slit-scan"></canvas>
+    </div>
+    <div class="rail"></div>
+  </section>
+</div>
+
+<div class="controls">
+  <div class="ctrl">
+    <label>Formato de saída</label>
+    <select id="formato">
+      <option value="1800x2400" selected>Retrato 3:4 — 1800×2400</option>
+      <option value="2400x1800">Paisagem 4:3 — 2400×1800</option>
+      <option value="2000x2000">Quadrado — 2000×2000</option>
+      <option value="1440x2560">Story 9:16 — 1440×2560</option>
+    </select>
+  </div>
+  <div class="ctrl">
+    <label>Direção do varrimento</label>
+    <select id="dir">
+      <option value="tb" selected>Cima → baixo</option>
+      <option value="bt">Baixo → cima</option>
+      <option value="lr">Esquerda → direita</option>
+      <option value="rl">Direita → esquerda</option>
+    </select>
+  </div>
+  <div class="ctrl"><label>Velocidade <output id="oSpeed">4 px/f</output></label>
+    <input type="range" id="speed" min="1" max="24" value="4"></div>
+  <div class="ctrl"><label>Espessura da fenda <output id="oSlit">3 px</output></label>
+    <input type="range" id="slit" min="1" max="30" value="3"></div>
+  <div class="ctrl"><label>Desfoque direcional <output id="oBlur">0 px</output></label>
+    <input type="range" id="blur" min="0" max="60" value="0"></div>
+  <div class="ctrl"><label>Deslocamento aleatório <output id="oRand">0 px</output></label>
+    <input type="range" id="rand" min="0" max="120" value="0"></div>
+  <div class="ctrl"><label>Ondulação (amplitude) <output id="oJamp">0 px</output></label>
+    <input type="range" id="jamp" min="0" max="200" value="0"></div>
+  <div class="ctrl"><label>Ondulação (frequência) <output id="oJfreq">20</output></label>
+    <input type="range" id="jfreq" min="1" max="100" value="20"></div>
+  <div class="ctrl"><label>Ruído <output id="oNoise">0</output></label>
+    <input type="range" id="noise" min="0" max="80" value="0"></div>
+  <div class="ctrl"><label>Escala da imagem <output id="oZoom">100%</output></label>
+    <input type="range" id="zoom" min="20" max="300" value="100"></div>
+  <div class="ctrl"><label>Rotação <output id="oAng">0°</output></label>
+    <input type="range" id="ang" min="-180" max="180" value="0"></div>
+  <div class="ctrl">
+    <label>Rodar / centrar</label>
+    <div class="dois">
+      <button id="btnRotL">↶ 15°</button>
+      <button id="btnRotR">15° ↷</button>
+    </div>
+    <button id="btnCentrar" style="margin-top:6px">Centrar imagem</button>
+  </div>
+  <div class="ctrl check">
+    <input type="checkbox" id="mono"><span>Monocromático</span>
+  </div>
+</div>
+
+<div class="actions">
+  <button id="btnLoad">Carregar imagem</button>
+  <button id="btnDemo">Imagem de teste</button>
+  <button id="btnScan" class="primary" disabled>Iniciar varrimento</button>
+  <button id="btnReset" disabled>Reiniciar</button>
+  <button id="btnPng" disabled>Exportar PNG</button>
+  <button id="btnJpg" disabled>Exportar JPEG</button>
+  <input type="file" id="file" accept="image/*" hidden>
+</div>
+
+<footer><kbd>Espaço</kbd> iniciar/pausar · <kbd>R</kbd> recomeçar o varrimento · <kbd>←↑→↓</kbd> mover a imagem com precisão (com <kbd>Shift</kbd>: passos maiores) · <kbd>Shift</kbd>+arrastar roda · dois dedos: zoom e rotação. O PNG mantém a transparência; o JPEG é composto sobre branco. Tudo corre no teu browser; nada é enviado para servidores.</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const clamp = (v,a,b) => v < a ? a : v > b ? b : v;
+
+  let OW = 1800, OH = 2400;
+
+  const work = $('work'), out = $('out');
+  const wctx = work.getContext('2d');
+  const octx = out.getContext('2d', { willReadFrequently: true });
+  const src = document.createElement('canvas');
+  const sctx = src.getContext('2d');
+  const band = document.createElement('canvas');           // fatia temporária
+  const bctx = band.getContext('2d', { willReadFrequently: true });
+
+  // estado
+  let img = null, baseScale = 1, imgX = 0, imgY = 0;
+  let scanning = false, done = false, scanPos = 0;
+
+  const ctl = {};
+  ['formato','dir','speed','slit','blur','rand','jamp','jfreq','noise','zoom','ang','mono']
+    .forEach(k => ctl[k] = $(k));
+
+  function syncOutputs(){
+    $('oSpeed').textContent = ctl.speed.value + ' px/f';
+    $('oSlit').textContent  = ctl.slit.value + ' px';
+    $('oBlur').textContent  = ctl.blur.value + ' px';
+    $('oRand').textContent  = ctl.rand.value + ' px';
+    $('oJamp').textContent  = ctl.jamp.value + ' px';
+    $('oJfreq').textContent = ctl.jfreq.value;
+    $('oNoise').textContent = ctl.noise.value;
+    $('oZoom').textContent  = ctl.zoom.value + '%';
+    $('oAng').textContent   = ctl.ang.value + '°';
+    $('rAng').textContent   = ctl.ang.value + '°';
+    $('rZoom').textContent  = ctl.zoom.value + '%';
+  }
+  ['speed','slit','blur','rand','jamp','jfreq','noise','zoom','ang']
+    .forEach(k => ctl[k].addEventListener('input', syncOutputs));
+  syncOutputs();
+
+  // ---------- formato ----------
+  function aplicaFormato(){
+    const [w, h] = ctl.formato.value.split('x').map(Number);
+    OW = w; OH = h;
+    for (const c of [work, out, src, band]) { c.width = OW; c.height = OH; }
+    $('wrapWork').style.aspectRatio = OW + '/' + OH;
+    $('wrapOut').style.aspectRatio = OW + '/' + OH;
+    if (img) fitImage();
+    resetScan(false);
+  }
+  ctl.formato.addEventListener('change', aplicaFormato);
+
+  // ---------- imagem ----------
+  function fitImage(){
+    baseScale = Math.max(OW / img.width, OH / img.height);
+    imgX = 0; imgY = 0;
+    ctl.zoom.value = 100; ctl.ang.value = 0; syncOutputs();
+  }
+  function afterLoad(){
+    $('hint').style.display = 'none';
+    $('btnScan').disabled = $('btnReset').disabled = false;
+    resetScan(false);
+  }
+  function loadFromFile(f){
+    const url = URL.createObjectURL(f);
+    const i = new Image();
+    i.onload = () => { img = i; fitImage(); afterLoad(); URL.revokeObjectURL(url); };
+    i.src = url;
+  }
+  $('btnLoad').onclick = () => $('file').click();
+  $('file').onchange = e => { if (e.target.files[0]) loadFromFile(e.target.files[0]); };
+  $('btnDemo').onclick = () => {
+    const c = document.createElement('canvas'); c.width = 1600; c.height = 2000;
+    const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 1600, 2000);
+    gr.addColorStop(0, '#f2efe6'); gr.addColorStop(1, '#c9c2b2');
+    g.fillStyle = gr; g.fillRect(0, 0, 1600, 2000);
+    g.fillStyle = '#101418';
+    for (let y = 0; y < 2000; y += 150) g.fillRect(0, y, 1600, 16);
+    g.beginPath(); g.arc(1100, 520, 260, 0, 6.2832); g.fillStyle = '#ff5f45'; g.fill();
+    g.beginPath(); g.arc(420, 1450, 200, 0, 6.2832); g.fillStyle = '#6fe3d6'; g.fill();
+    g.fillStyle = '#101418';
+    g.font = '800 300px system-ui, sans-serif';
+    g.fillText('SCAN', 160, 1160);
+    const i = new Image();
+    i.onload = () => { img = i; fitImage(); afterLoad(); };
+    i.src = c.toDataURL();
+  };
+  work.addEventListener('dragover', e => e.preventDefault());
+  work.addEventListener('drop', e => {
+    e.preventDefault();
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) loadFromFile(f);
+  });
+
+  // ---------- interação: mover, rodar, pinch ----------
+  const pts = new Map();          // pointerId -> {x, y}
+  function toCanvasXY(e){
+    const r = work.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (OW / r.width),
+             y: (e.clientY - r.top ) * (OH / r.height) };
+  }
+  work.addEventListener('pointerdown', e => {
+    if (!img) return;
+    work.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, toCanvasXY(e));
+    work.classList.add('dragging');
+  });
+  work.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const novo = toCanvasXY(e);
+    if (pts.size === 1) {
+      const antigo = pts.get(e.pointerId);
+      if (e.shiftKey) {
+        ctl.ang.value = clamp(+ctl.ang.value + (novo.x - antigo.x) * 0.12, -180, 180);
+      } else {
+        imgX += novo.x - antigo.x;
+        imgY += novo.y - antigo.y;
+      }
+      syncOutputs();
+    } else if (pts.size === 2) {
+      const ids = Array.from(pts.keys());
+      const outroId = ids[0] === e.pointerId ? ids[1] : ids[0];
+      const outro = pts.get(outroId);
+      const antigo = pts.get(e.pointerId);
+      const d0 = Math.hypot(antigo.x - outro.x, antigo.y - outro.y);
+      const d1 = Math.hypot(novo.x - outro.x, novo.y - outro.y);
+      const a0 = Math.atan2(antigo.y - outro.y, antigo.x - outro.x);
+      const a1 = Math.atan2(novo.y - outro.y, novo.x - outro.x);
+      if (d0 > 0) ctl.zoom.value = clamp(+ctl.zoom.value * d1 / d0, 20, 300);
+      ctl.ang.value = clamp(+ctl.ang.value + (a1 - a0) * 180 / Math.PI, -180, 180);
+      syncOutputs();
+    }
+    pts.set(e.pointerId, novo);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    work.addEventListener(ev, e => { pts.delete(e.pointerId); if (pts.size === 0) work.classList.remove('dragging'); }));
+
+  $('btnRotL').onclick = () => { ctl.ang.value = clamp(+ctl.ang.value - 15, -180, 180); syncOutputs(); };
+  $('btnRotR').onclick = () => { ctl.ang.value = clamp(+ctl.ang.value + 15, -180, 180); syncOutputs(); };
+  $('btnCentrar').onclick = () => { imgX = 0; imgY = 0; syncOutputs(); };
+
+  document.addEventListener('keydown', e => {
+    if (!img) return;
+    const tag = e.target.tagName;
+    if (/^(INPUT|SELECT|BUTTON|TEXTAREA)$/.test(tag)) return;
+    const passo = e.shiftKey ? 20 : 2;
+    if (e.code === 'Space') { e.preventDefault(); toggleScan(); }
+    else if (e.code === 'KeyR') { e.preventDefault(); resetScan(true); updateScanButton(); }
+    else if (e.code === 'ArrowLeft')  { e.preventDefault(); imgX -= passo; }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); imgX += passo; }
+    else if (e.code === 'ArrowUp')    { e.preventDefault(); imgY -= passo; }
+    else if (e.code === 'ArrowDown')  { e.preventDefault(); imgY += passo; }
+  });
+
+  // ---------- varrimento ----------
+  const btnScan = $('btnScan');
+  function total(){ return (ctl.dir.value === 'lr' || ctl.dir.value === 'rl') ? OW : OH; }
+  function setState(txt, cls){
+    const el = $('rState');
+    el.textContent = txt;
+    el.className = 'v' + (cls ? ' ' + cls : '');
+  }
+  function resetScan(autostart){
+    octx.clearRect(0, 0, OW, OH);
+    scanPos = 0; done = false; scanning = !!autostart;
+    $('btnPng').disabled = $('btnJpg').disabled = true;
+    updateScanButton();
+  }
+  function updateScanButton(){
+    btnScan.dataset.scanning = scanning ? '1' : '0';
+    btnScan.textContent = scanning ? 'Pausar'
+      : done ? 'Novo varrimento'
+      : scanPos > 0 ? 'Retomar' : 'Iniciar varrimento';
+    setState(scanning ? 'a digitalizar' : done ? 'completo' : scanPos > 0 ? 'pausado' : 'pronto',
+             scanning ? 'rec' : done ? 'ok' : '');
+  }
+  function toggleScan(){
+    if (!img) return;
+    if (done) resetScan(true);
+    else scanning = !scanning;
+    updateScanButton();
+  }
+  btnScan.onclick = toggleScan;
+  $('btnReset').onclick = () => resetScan(false);
+
+  function copySlit(){
+    const dir = ctl.dir.value;
+    const T = total();
+    const p = Math.floor(scanPos);
+    const eff = Math.min(+ctl.slit.value, T - p);
+    if (eff <= 0) return;
+    const horizontal = (dir === 'tb' || dir === 'bt');       // banda horizontal
+    const origem = (dir === 'tb' || dir === 'lr') ? p : T - p - eff;
+    const bw = horizontal ? OW : eff;
+    const bh = horizontal ? eff : OH;
+    const bx = horizontal ? 0 : origem;
+    const by = horizontal ? origem : 0;
+
+    // fatia temporária, com desfoque direcional (média de amostras ao longo do eixo do varrimento)
+    band.width = bw; band.height = bh;                       // repor limpa o canvas
+    const blur = +ctl.blur.value;
+    if (blur > 0) {
+      const S = 7;
+      bctx.globalAlpha = 1 / S;
+      for (let s = 0; s < S; s++) {
+        const o = Math.round(blur * (s / (S - 1) * 2 - 1));
+        const sx = horizontal ? bx : clamp(bx + o, 0, OW - bw);
+        const sy = horizontal ? clamp(by + o, 0, OH - bh) : by;
+        bctx.drawImage(src, sx, sy, bw, bh, 0, 0, bw, bh);
+      }
+      bctx.globalAlpha = 1;
+    } else {
+      bctx.drawImage(src, bx, by, bw, bh, 0, 0, bw, bh);
+    }
+
+    // ruído e monocromático na fatia (preserva a transparência)
+    const noise = +ctl.noise.value, mono = ctl.mono.checked;
+    if (noise || mono) {
+      const id = bctx.getImageData(0, 0, bw, bh), d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue;
+        if (mono) {
+          const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+          d[i] = d[i + 1] = d[i + 2] = l;
+        }
+        if (noise) {
+          const n = (Math.random() - .5) * 2 * noise;
+          d[i] = clamp(d[i] + n, 0, 255);
+          d[i + 1] = clamp(d[i + 1] + n, 0, 255);
+          d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+        }
+      }
+      bctx.putImageData(id, 0, 0);
+    }
+
+    // deslocamento perpendicular: ondulação sinusoidal + aleatório
+    const amp = +ctl.jamp.value, freq = +ctl.jfreq.value * 0.004;
+    const rand = +ctl.rand.value;
+    let off = 0;
+    if (amp)  off += amp * Math.sin(scanPos * freq);
+    if (rand) off += (Math.random() - 0.5) * 2 * rand;
+    off = Math.round(off);
+    const dx = horizontal ? off : bx;
+    const dy = horizontal ? by : off;
+    octx.drawImage(band, dx, dy);
+  }
+
+  // ---------- ciclo de renderização ----------
+  function frame(){
+    // origem (transparente) + mesa visível
+    sctx.clearRect(0, 0, OW, OH);
+    wctx.fillStyle = '#0b0e11';
+    wctx.fillRect(0, 0, OW, OH);
+    if (img) {
+      const k = baseScale * (+ctl.zoom.value) / 100;
+      sctx.save();
+      sctx.translate(OW / 2 + imgX, OH / 2 + imgY);
+      sctx.rotate((+ctl.ang.value) * Math.PI / 180);
+      sctx.scale(k, k);
+      sctx.drawImage(img, -img.width / 2, -img.height / 2);
+      sctx.restore();
+      wctx.drawImage(src, 0, 0);
+    }
+
+    if (scanning && img) {
+      copySlit();
+      scanPos += +ctl.speed.value;
+      if (scanPos >= total()) {
+        scanPos = total(); scanning = false; done = true;
+        $('btnPng').disabled = $('btnJpg').disabled = false;
+        updateScanButton();
+      }
+    }
+
+    // feixe + leituras
+    const T = total();
+    const pct = Math.min(100, Math.round(scanPos / T * 100));
+    if (img && (scanning || scanPos > 0) && !done) {
+      const dir = ctl.dir.value;
+      const p = (dir === 'tb' || dir === 'lr') ? scanPos : T - scanPos;
+      wctx.save();
+      wctx.strokeStyle = 'rgba(111,227,214,0.9)';
+      wctx.shadowColor = 'rgba(111,227,214,0.8)';
+      wctx.shadowBlur = 14; wctx.lineWidth = Math.max(2, OW / 800);
+      wctx.beginPath();
+      if (dir === 'tb' || dir === 'bt') { wctx.moveTo(0, p); wctx.lineTo(OW, p); }
+      else { wctx.moveTo(p, 0); wctx.lineTo(p, OH); }
+      wctx.stroke();
+      wctx.restore();
+    }
+    $('railFill').style.width = pct + '%';
+    $('railHead').style.left = 'calc(' + pct + '% - 1px)';
+    $('rPct').textContent = pct + '%';
+
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- exportação ----------
+  function descarrega(blob, nome){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nome;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  }
+  $('btnPng').onclick = () => out.toBlob(b => descarrega(b, 'slit-scan.png'), 'image/png');
+  $('btnJpg').onclick = () => {
+    const t = document.createElement('canvas');
+    t.width = OW; t.height = OH;
+    const tc = t.getContext('2d');
+    tc.fillStyle = '#ffffff';
+    tc.fillRect(0, 0, OW, OH);
+    tc.drawImage(out, 0, 0);
+    t.toBlob(b => descarrega(b, 'slit-scan.jpg'), 'image/jpeg', 0.92);
+  };
+
+  aplicaFormato();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

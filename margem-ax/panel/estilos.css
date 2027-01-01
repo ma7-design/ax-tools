@@ -1,0 +1,78 @@
+/* As cores vêm do tema do InDesign. Os valores a seguir só valem se ele não as der */
+:root {
+  --fundo: var(--uxp-host-background-color, #323232);
+  --texto: var(--uxp-host-text-color, #e6e6e6);
+  --borda: var(--uxp-host-border-color, #5a5a5a);
+  --realce: #1f6fd0;
+  --aviso: #e68619;
+}
+html, body { margin: 0; padding: 0; height: 100%; }
+body { display: flex; flex-direction: column; background-color: var(--fundo); color: var(--texto); font-size: 12px; font-size: clamp(12px, 3.6vw, 14px); }
+.coluna { max-width: 440px; width: 100%; margin: 0 auto; }
+#cabecalho { flex: none; padding: 12px 14px 8px 14px; border-bottom: 1px solid var(--borda); }
+#conteudo { flex: 1; overflow-y: auto; padding: 2px 14px 14px 14px; }
+#rodape { flex: none; padding: 10px 14px 10px 14px; border-top: 1px solid var(--borda); }
+.cab-linha { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; }
+#titulo { font-size: 15px; font-weight: bold; margin-bottom: 8px; }
+#versao { opacity: .65; font-size: 11px; }
+.rotulo { font-weight: bold; margin: 14px 0 5px 0; }
+.dica { opacity: .75; font-size: 11px; margin-top: 4px; }
+
+.grupo { display: flex; flex-direction: row; margin: 0 -2px; }
+.op { flex: 1; text-align: center; margin: 2px; padding: 6px 4px; border: 1px solid var(--borda); border-radius: 6px; cursor: pointer; }
+.op.ativo { background-color: var(--realce); border-color: var(--realce); color: #ffffff; }
+.op.fechado { opacity: .5; cursor: default; }
+.op:focus, .botao:focus, .ligacao:focus, .rever:focus { outline: 2px solid #5aa2f5; }
+
+.ligacao { cursor: pointer; text-decoration: underline; font-size: 11px; }
+.ver-linha { margin-top: 2px; }
+.sub { opacity: .75; font-size: 11px; margin: 8px 0 3px 0; }
+.folha { border-right: 1px dashed var(--borda); }
+.lin { height: 15px; margin-bottom: 2px; background-color: rgba(128, 128, 128, .28); border-radius: 2px; overflow: hidden; display: flex; flex-direction: row; justify-content: flex-end; }
+.lin span { font-size: 10px; line-height: 15px; padding: 0 4px; white-space: nowrap; }
+.lin.mau { background-color: rgba(230, 134, 25, .42); }
+
+#andamento { display: none; margin-bottom: 6px; }
+#barra { height: 4px; border-radius: 2px; background-color: rgba(128, 128, 128, .35); }
+#cheio { height: 4px; width: 0; border-radius: 2px; background-color: var(--realce); }
+#estado { font-size: 11px; margin-bottom: 8px; min-height: 15px; max-height: 150px; overflow-y: auto; }
+#estado .aviso { border-left: 3px solid var(--aviso); padding-left: 6px; margin-top: 3px; }
+/* só a borda esquerda: o UXP não junta "border" com "border-left" */
+.rever { cursor: pointer; padding: 4px 6px; margin-top: 3px; background-color: rgba(128, 128, 128, .18); border-left: 3px solid var(--aviso); }
+#botoes { display: flex; flex-direction: row; margin: 0 -3px; }
+.botao { flex: 1; text-align: center; margin: 0 3px; padding: 7px 6px; border: 1px solid var(--borda); border-radius: 14px; cursor: pointer; }
+.botao.principal { background-color: var(--realce); border-color: var(--realce); color: #ffffff; font-weight: bold; }
+#b-cancelar { display: none; }
+.ocupado #b-repor, .ocupado #b-arrumar { display: none; }
+.ocupado #b-cancelar, .ocupado #andamento { display: block; }
+.ocupado #conteudo { opacity: .5; }
+#credito { text-align: center; font-size: 10px; opacity: .4; margin-top: 8px; letter-spacing: .5px; }
+
+/* Avançada */
+.modo-simples .so-avancado { display: none; }
+.sec { border-top: 1px solid var(--borda); margin-top: 10px; }
+.sec-cab { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 9px 0 5px 0; cursor: pointer; font-weight: bold; }
+.sec-cab:focus { outline: 2px solid #5aa2f5; }
+.sec-res { opacity: .75; font-size: 11px; font-weight: normal; text-align: right; }
+.sec-corpo { display: none; padding-bottom: 4px; }
+.sec.aberta .sec-corpo { display: block; }
+.campo { display: flex; flex-direction: row; align-items: center; justify-content: space-between; min-height: 28px; }
+.campo > .nome { flex: 1; padding-right: 8px; }
+.passo { display: flex; flex-direction: row; align-items: center; }
+.passo .tecla { width: 24px; height: 22px; line-height: 22px; text-align: center; border: 1px solid var(--borda); border-radius: 5px; cursor: pointer; }
+.passo .tecla:focus, .item:focus, .lista-op:focus { outline: 2px solid #5aa2f5; }
+.passo .valor { width: 62px; text-align: center; }
+.campo .grupo { width: 150px; }
+textarea, .texto { width: 100%; box-sizing: border-box; margin: 4px 0; font-size: 12px; }
+textarea { height: 70px; }
+textarea, .texto { background-color: var(--fundo-campo, transparent); color: inherit; border: 1px solid var(--borda); border-radius: 5px; padding: 5px 6px; font-family: inherit; }
+.escolha { border: 1px solid var(--borda); border-radius: 6px; padding: 6px 8px; margin-top: 4px; cursor: pointer; }
+.lista-ops { max-height: 150px; overflow-y: auto; border: 1px solid var(--borda); border-radius: 6px; margin-top: 2px; }
+.lista-op { padding: 5px 8px; cursor: pointer; }
+.item { flex: 1; padding: 6px 8px; border: 1px solid var(--borda); border-radius: 6px; cursor: pointer; }
+.linha-item { display: flex; flex-direction: row; align-items: center; margin-top: 4px; }
+.linha-item .ligacao { margin-left: 8px; }
+.verificar { text-align: center; margin-bottom: 8px; }
+#nota { font-size: 11px; margin-top: 10px; }
+#nota.cheia { border-left: 3px solid var(--realce); padding-left: 6px; }
+.leitura { margin-top: 4px; line-height: 1.35; }

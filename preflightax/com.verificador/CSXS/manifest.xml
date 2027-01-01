@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.verificador"
+                   ExtensionBundleVersion="0.9.0"
+                   ExtensionBundleName="PreflightAx"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ExtensionList>
+        <Extension Id="com.verificador.panel" Version="0.9.0"/>
+        <Extension Id="com.verificador.helper" Version="0.9.0"/>
+    </ExtensionList>
+    <ExecutionEnvironment>
+        <HostList>
+            <!-- InDesign 2026 (21.0) e posteriores -->
+            <Host Name="IDSN" Version="[21.0,99.9]"/>
+            <!-- Illustrator 2026 (30.0) e posteriores -->
+            <Host Name="ILST" Version="[30.0,99.9]"/>
+        </HostList>
+        <LocaleList>
+            <Locale Code="All"/>
+        </LocaleList>
+        <RequiredRuntimeList>
+            <RequiredRuntime Name="CSXS" Version="9.0"/>
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+    <DispatchInfoList>
+        <Extension Id="com.verificador.panel">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>true</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>PreflightAx</Menu>
+                    <Geometry>
+                        <Size><Height>860</Height><Width>380</Width></Size>
+                        <MinSize><Height>320</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>2000</Height><Width>700</Width></MaxSize>
+                    </Geometry>
+                    <Icons>
+                        <Icon Type="Normal">./icons/icon-light.png</Icon>
+                        <Icon Type="RollOver">./icons/icon-active.png</Icon>
+                        <Icon Type="Disabled">./icons/icon-disabled.png</Icon>
+                        <Icon Type="DarkNormal">./icons/icon-dark.png</Icon>
+                        <Icon Type="DarkRollOver">./icons/icon-active.png</Icon>
+                    </Icons>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <!-- Ajudante invisível: só Illustrator -->
+        <Extension Id="com.verificador.helper">
+            <HostList>
+                <Host Name="ILST" Version="[30.0,99.9]"/>
+            </HostList>
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/helper.html</MainPath>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                    <StartOn>
+                        <Event>applicationActivate</Event>
+                        <Event>com.adobe.csxs.events.ApplicationActivate</Event>
+                    </StartOn>
+                </Lifecycle>
+                <UI>
+                    <Type>Custom</Type>
+                    <Geometry><Size><Height>1</Height><Width>1</Width></Size></Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+</ExtensionManifest>

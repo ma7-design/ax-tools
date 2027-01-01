@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#14181c" media="(prefers-color-scheme:dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>Grelhas</title>
+<meta name="author" content="MA7">
+<style>
+:root{color-scheme:light dark;
+--bg:#fff;--ink:#16202a;--mid:#56636e;--line:#16202a1c;--desk:#e6ebee;--panel:#f1f4f6;--card:#fff;--field:#eceff2;--field-line:#16202a24;
+--blue:#0b6cab;--accent:#0f76b5;--accent-hi:#0c659c;--wash:#e3f0f9;--red:#c0301e;--green:#1c7434;--amber:#7a5200;
+--glass:#ffffffb8;--glass-edge:#ffffff99;--shadow:0 1px 2px #16202a14,0 6px 20px #16202a14;
+--ease:cubic-bezier(.32,.72,0,1);--bar:52px}
+@media(prefers-color-scheme:dark){:root{
+--bg:#14181c;--ink:#eef2f5;--mid:#a3afb9;--line:#ffffff1f;--desk:#0c0f12;--panel:#1b2025;--card:#252b31;--field:#323940;--field-line:#ffffff26;
+--blue:#6dbbee;--accent:#1a7dbd;--accent-hi:#2a8dcd;--wash:#1b3242;--red:#ff8a78;--green:#7fd398;--amber:#e8b95c;
+--glass:#1b2025b3;--glass-edge:#ffffff1a;--shadow:0 1px 2px #0006,0 8px 24px #0006}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 8px);font-size:100%}
+body{margin:0;font:1rem/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit}
+button,a,label,select,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:3px solid #2f9bdcb3!important;outline-offset:2px}
+
+/* Barra: o conteúdo passa por baixo e desvanece, sem linha a cortar */
+header{position:sticky;top:0;z-index:5}
+header::before{content:"";position:absolute;inset:0 0 -16px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);-webkit-mask:linear-gradient(#000 68%,#0000);mask:linear-gradient(#000 68%,#0000);pointer-events:none}
+header .wrap{position:relative;display:flex;align-items:center;gap:22px;height:var(--bar);max-width:none}
+header a{text-decoration:none;font-size:.94rem;font-weight:500;padding:5px 12px;border-radius:99px;transition:background-color .15s,transform .1s ease-out}
+header nav a:hover{background:var(--line)}
+header a:active{transform:scale(.96)}
+header a[aria-current]{background:var(--accent);color:#fff}
+header .brand{font-size:1.13rem;font-weight:700;letter-spacing:-.02em;padding:5px 0}
+nav{display:flex;gap:4px}
+
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.03;font-weight:700;letter-spacing:-.032em;margin:0 0 18px;text-wrap:balance}
+h2.s{font-size:1.9rem;line-height:1.12;letter-spacing:-.022em;margin:0 0 6px}
+.lead{font-size:1.2rem;line-height:1.45;letter-spacing:-.008em;color:var(--mid);max-width:52ch;margin:0 0 26px}
+.back{display:inline-block;margin:0 0 12px;color:var(--blue);text-decoration:none;font-weight:500}
+.back:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero svg{width:100%;height:auto;display:block;border-radius:6px;box-shadow:var(--shadow)}
+.demo{background:var(--desk);border-radius:24px;padding:30px 30px 18px}
+.demo .chips{margin-top:18px;align-items:center;font-size:.9rem;color:var(--mid)}
+.band{padding-top:40px;padding-bottom:48px}
+.tools{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px 24px}
+.tools a{text-decoration:none;display:block}
+.tools .pic{background:var(--desk);border-radius:18px;height:210px;padding:22px;display:flex;justify-content:center;margin-bottom:12px;transition:transform .3s var(--ease)}
+.tools .pic svg{max-width:100%;height:100%;width:auto;filter:drop-shadow(0 2px 6px #16202a26)}
+.tools a:active .pic{transform:scale(.98);transition-duration:.1s}
+.tools b,.list b{font-size:1.1rem;font-weight:600;letter-spacing:-.012em;display:block}
+.tools a:hover b,.list a:hover b{color:var(--blue)}
+.tools span{color:var(--mid)}
+.list{list-style:none;margin:22px 0 0;padding:0;background:var(--panel);border-radius:18px;overflow:hidden}
+.list li{display:flex;align-items:center;gap:12px;padding:0 20px;position:relative;transition:background-color .15s}
+.list li+li::before{content:"";position:absolute;top:0;left:20px;right:0;height:1px;background:var(--line)}
+.list li:has(a:active){background:var(--line)}
+.list a{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:15px 0;text-decoration:none}
+.list a:focus-visible{outline-offset:-3px}
+.list span{color:var(--mid)}
+.thead{padding-top:26px;padding-bottom:22px}
+.thead h1{font-size:clamp(2.1rem,3.6vw,3.2rem);letter-spacing:-.028em;margin-bottom:8px}
+.thead .lead{margin:0}
+
+/* Bancada */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:14px;padding:0 20px;height:calc(100vh - var(--bar) - 28px);min-height:560px;font-size:.875rem;line-height:1.45}
+.stage{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--desk);border-radius:22px;overflow:hidden}
+#ex{background:var(--wash);padding:11px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;transition:background-color .3s}
+#ex.ok{background:color-mix(in srgb,var(--green) 18%,var(--card))}
+#view{flex:1;min-height:0;padding:28px;display:flex;align-items:center;justify-content:center}
+#view svg{width:100%;height:100%;filter:drop-shadow(0 1px 2px #16202a1f) drop-shadow(0 8px 22px #16202a24);overflow:visible}
+aside{background:var(--panel);border-radius:22px;overflow:hidden;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#ctl{grid-area:1/1;overflow:auto;padding:14px 14px 128px;scroll-padding-bottom:128px}
+#out{grid-area:1/1;align-self:end;z-index:1;display:flex;flex-wrap:wrap;gap:7px;padding:14px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 -1px 0 var(--glass-edge),0 -10px 24px #16202a12}
+#out:empty{display:none}
+fieldset{border:0;margin:0 0 12px;padding:13px 14px 15px;background:var(--card);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;gap:11px 12px;min-width:0}
+legend{float:left;width:100%;grid-column:1/-1;padding:0;font-weight:600;font-size:.97rem;letter-spacing:-.008em}
+.f{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-width:0;color:var(--mid);font-size:.8rem;letter-spacing:.003em}
+.w{grid-column:1/-1}
+input:not([type=checkbox]):not([type=color]):not([type=range]),select,textarea{font:inherit;font-size:.9rem;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--field);border:1px solid transparent;border-radius:9px;padding:6px 10px;width:100%;min-height:34px;transition:background-color .15s,border-color .15s}
+input:hover:not([type=checkbox]):not([type=range]),select:hover,textarea:hover{border-color:var(--field-line)}
+select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14' fill='none' stroke='%237b8893' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:9px 13px;text-overflow:ellipsis}
+input[type=color]{width:100%;height:34px;padding:3px;border:0;border-radius:9px;background:var(--field)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:1px solid #0002;border-radius:6px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:24px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--field-line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--field-line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px #0003,0 2px 6px #0004;transition:transform .15s ease-out}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px #0003,0 2px 6px #0004}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+textarea{resize:vertical;min-height:72px}
+/* Interruptor: o nome à esquerda, o estado à direita */
+.k{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:12px;align-items:center;min-height:26px;font-size:.9rem;cursor:pointer}
+.k input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:40px;height:24px;border-radius:24px;background:var(--field-line);position:relative;cursor:pointer;transition:background-color .22s}
+.k input::before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:20px;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .32s var(--ease),width .15s ease-out}
+.k input:checked{background:var(--accent)}
+.k input:checked::before{transform:translateX(16px)}
+.k:active input::before{width:24px}
+.k:active input:checked::before{transform:translateX(12px)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button,.b{font:inherit;font-size:.88rem;font-weight:500;cursor:pointer;background:var(--field);color:var(--ink);border:0;border-radius:9px;padding:6px 12px;min-height:34px;min-width:34px;transition:background-color .15s,transform .25s var(--ease)}
+.chips button{padding:5px 9px;font-variant-numeric:tabular-nums}
+.chips button:hover,.b:hover{background:color-mix(in srgb,var(--ink) 9%,var(--field))}
+.chips button:active,.b:active{transform:scale(.96);transition-duration:.08s}
+.chips button[aria-pressed=true],.b.p{background:var(--accent);color:#fff}
+.chips button[aria-pressed=true]:hover,.b.p:hover{background:var(--accent-hi)}
+.demo .chips button:not([aria-pressed=true]),#ex .b{background:var(--card)}
+#out .b:not(.p){background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#out .b:not(.p):hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+#page .b{border-radius:99px;padding:9px 20px;font-size:1rem}
+#page .list .b{padding:6px 14px;font-size:.88rem;background:var(--card)}
+#page .demo .chips button{border-radius:99px;min-width:38px}
+.h{grid-column:1/-1;color:var(--mid);font-size:.8rem;margin:0}
+#info{padding:6px 6px 0}
+#info h2{font-size:.97rem;font-weight:600;letter-spacing:-.008em;margin:14px 0 6px}
+#info p{margin:0 0 10px}
+.err{color:var(--red);font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.82rem;margin:0 0 12px}
+th{text-align:left;font-weight:400;color:var(--mid)}
+th,td{padding:6px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .b{padding:2px 10px;min-height:27px;background:var(--card)}
+pre{font:.78rem/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border-radius:12px;padding:12px 14px;overflow:auto;max-height:260px;margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:26px;z-index:9;padding:10px 18px;border-radius:99px;font-size:.92rem;font-weight:500;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 1px var(--glass-edge),0 8px 30px #16202a33;pointer-events:none;opacity:0;transform:translate(-50%,10px) scale(.94);transition:opacity .2s ease-out,transform .35s var(--ease);max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+.about{padding-top:48px;padding-bottom:72px}
+.about p,.about li{max-width:64ch}
+.about ol{padding-left:22px;margin:16px 0 52px}
+.about li{margin-bottom:10px;padding-left:6px}
+.about p a,.res p a:not(.b),.src a,.pn a{color:var(--blue)}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:28px;padding-bottom:56px}
+.lesson h1,.res h1{font-size:clamp(2.1rem,4vw,3.4rem);letter-spacing:-.028em}
+.lesson svg{width:100%;height:auto;border-radius:18px}
+.lesson p{font-size:1.1rem;max-width:60ch}
+.lesson p.task{background:var(--wash);border-radius:16px;padding:16px 20px}
+.done{color:var(--green)!important;font-weight:600;margin-left:10px}
+.list .done{margin:0}
+.pn{display:flex;justify-content:space-between;gap:20px;padding-top:8px;padding-bottom:50px}
+.res{padding-top:28px;padding-bottom:64px}
+.res>*{max-width:720px}
+.res h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.016em;margin:40px 0 8px}
+.res p,.res li{font-size:1.06rem;line-height:1.55}
+.res .lead{font-size:1.2rem;margin-bottom:10px}
+.res li{margin-bottom:9px}
+.res pre{font-size:.85rem;background:var(--panel)}
+.res .rev{font-size:.88rem;color:var(--mid)}
+.src span,.ver small{color:var(--mid);font-size:.88rem}
+.ver{font-size:1rem}
+.ver td{padding:11px 16px 11px 0;vertical-align:top}
+.ver small{display:block;margin-top:2px}
+.ver td:last-child{white-space:nowrap}
+.v-Firme{color:var(--green)}.v-Provavel{color:var(--blue)}.v-Costume{color:var(--amber)}.v-Caiu{color:var(--red)}.v-Por{color:var(--mid)}
+.books{list-style:none;padding:0}
+.key{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:36px 0 0;font-size:.95rem}
+.key dt{font-weight:600}.key dd{margin:0;color:var(--mid)}
+footer{color:var(--mid);padding:22px 0 30px;font-size:.88rem}
+
+@media(max-width:860px){
+:root{--bar:88px}
+.wrap{padding-left:18px;padding-right:18px}
+header .wrap{gap:0;flex-wrap:wrap;align-content:center}header .brand{width:100%;padding:2px 0}
+nav{overflow-x:auto;margin:0 -10px;scrollbar-width:none}header nav a{padding:6px 9px;font-size:.88rem}nav{gap:1px}
+.hero,.lesson{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:26px}
+.bench{display:block;height:auto;padding:0 10px}
+.stage{margin-bottom:12px}#view{flex:none;height:60vh;padding:16px}#ex{flex-wrap:wrap}
+aside{display:block;overflow:visible}#ctl{overflow:visible;padding-bottom:14px}
+#out{position:sticky;bottom:0;border-radius:18px 18px 22px 22px}
+.list a{grid-template-columns:1fr;gap:2px}
+#page .b,.chips button,#out .b{min-height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-property:opacity,background-color,color!important}.b:active,.chips button:active,header a:active,.tools a:active .pic{transform:none}#toast{transform:translate(-50%,0)}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:var(--panel)}header::before,#out,#toast{-webkit-backdrop-filter:none;backdrop-filter:none}header::before{-webkit-mask:none;mask:none;bottom:0;background:var(--bg)}}
+@media(prefers-contrast:more){:root{--glass:var(--bg);--mid:var(--ink);--line:var(--ink);--field-line:var(--ink)}input,select,textarea,.b,.chips button,.stage,aside,fieldset,.list{border:1px solid var(--ink)!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#/">Grelhas</a><nav aria-label="Principal"><a href="#/ferramentas">Ferramentas</a><a href="#/licoes">Lições</a><a href="#/recursos">Recursos</a><a href="#/guardadas">Guardadas</a></nav></div></header>
+<main>
+<div id="page"></div>
+<div id="tool" hidden>
+<div class="wrap thead" id="thead"></div>
+<div class="bench" id="bench"><div class="stage"><div id="ex" hidden role="status"></div><div id="view"></div></div>
+<aside aria-label="Definições"><div id="ctl"><div id="form"></div><div id="info" aria-live="polite"></div></div><div id="out"></div></aside></div>
+<div class="wrap about" id="about"></div>
+</div>
+</main>
+<footer><div class="wrap">Funciona sem internet. As tuas imagens e grelhas ficam neste computador.</div></footer>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script id="core">
+/* Cálculo e exportação. Sem DOM, para poder ser testado à parte. */
+const PT = 72 / 25.4;
+const BLUE = '#1d8fd1', RED = '#d8362a', INK = '#17222b';
+const FORMATS = {
+  a4: ['A4', 210, 297], a3: ['A3', 297, 420], a5: ['A5', 148, 210], a6: ['A6', 105, 148],
+  livro: ['Livro 170 × 240', 170, 240], a2: ['A2', 420, 594], a1: ['A1', 594, 841], a0: ['A0', 841, 1189],
+  c50: ['Cartaz 50 × 70 cm', 500, 700], c70: ['Cartaz 70 × 100 cm', 700, 1000],
+  q210: ['Quadrado 210', 210, 210], q280: ['Quadrado 280', 280, 280], letter: ['Letter', 215.9, 279.4], x: ['Personalizado', 0, 0]
+};
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const lcm = l => l.reduce((a, b) => a * b / gcd(a, b), 1);
+const range = (n, f) => Array.from({ length: Math.max(0, n) }, (_, i) => f(i));
+const nf = (v, d = 2) => (Math.round(v * 10 ** d) / 10 ** d).toString().replace('.', ',');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function pageSize(s) {
+  let [, w, h] = FORMATS[s.fmt];
+  if (s.fmt === 'x') { w = s.pw; h = s.ph; }
+  return s.land ? [Math.max(w, h), Math.min(w, h)] : [w, h];
+}
+/* n faixas iguais dentro de len, separadas por g */
+function tracks(len, n, g, start = 0) {
+  const size = (len - (n - 1) * g) / n;
+  return { size, at: range(n, i => start + i * (size + g)) };
+}
+/* Totais que aceitam todas as divisões com goteira g */
+function totals(divs, g, max = 400) {
+  const m = lcm(divs), big = Math.max(...divs), out = [];
+  for (let t = m; t - g <= max; t += m) if (t / big - g >= 1) out.push(t - g);
+  return out;
+}
+const closes = (N, n, g) => (N + g) % n === 0 && (N + g) / n - g >= 1;
+
+function gerstner(s) {
+  const [W, H] = pageSize(s), uw = W - s.ml - s.mr, uh = H - s.mt - s.mb;
+  if (uw <= 0 || uh <= 0) return { W, H, err: 'As margens ocupam a página toda. Reduz as margens.' };
+  const u = s.unit === 'ent' ? s.lead / PT / s.per : uw / s.N;
+  const fw = s.N * u, r = { W, H, uw, uh, u, fw };
+  r.maxN = Math.floor(uw / u + 1e-6);
+  if (fw > uw + .01) return { ...r, err: `O campo mede ${nf(fw)} mm e só há ${nf(uw)} mm entre margens. Escolhe um total até ${r.maxN} unidades.` };
+  const maxM = Math.floor(uh / u + 1e-6);
+  if (s.full) {
+    const c = totals(s.rows, s.g, maxM).filter(x => x <= maxM);
+    if (!c.length) return { ...r, err: 'Estas linhas não cabem na altura. Escolhe menos divisões ou reduz a goteira.' };
+    r.M = c[c.length - 1];
+  } else {
+    r.M = s.N;
+    if (r.M > maxM) return { ...r, err: 'O quadrado é mais alto do que a área útil. Ativa “Usar a altura da página”.' };
+  }
+  r.fh = r.M * u;
+  r.cols = s.cols.filter(n => closes(s.N, n, s.g)); r.badC = s.cols.filter(n => !closes(s.N, n, s.g));
+  r.rows = s.rows.filter(n => closes(r.M, n, s.g)); r.badR = s.rows.filter(n => !closes(r.M, n, s.g));
+  return r;
+}
+
+function pageGrid(s) {
+  const [W, H] = pageSize(s), lead = s.lead / PT, uw = W - s.mi - s.me, uh = H - s.mt - s.mb;
+  if (uw <= 0 || uh <= 0) return { W, H, err: 'As margens ocupam a página toda. Reduz as margens.' };
+  const c = tracks(uw, s.cols, s.g);
+  if (c.size <= 0) return { W, H, err: 'As goteiras ocupam toda a largura. Reduz a goteira ou as colunas.' };
+  let L = Math.floor(uh / lead + 1e-6), h = uh, rg = s.rg, rl = 0;
+  if (L < 1) return { W, H, err: 'Não cabe nenhuma linha de texto. Reduz a entrelinha ou as margens.' };
+  if (s.snap) {
+    rl = Math.floor((L - (s.rows - 1) * s.gl) / s.rows);
+    if (rl < 1) return { W, H, err: 'Não há linhas suficientes para tantas divisões. Reduz as linhas da grelha.' };
+    L = rl * s.rows + (s.rows - 1) * s.gl; rg = s.gl * lead; h = L * lead;
+  } else if (s.close) h = L * lead;
+  const r = tracks(h, s.rows, rg);
+  if (r.size <= 0) return { W, H, err: 'Os intervalos ocupam toda a altura. Reduz o intervalo ou as linhas.' };
+  return { W, H, lead, uw, h, L, rl, rg, cw: c.size, rh: r.size, xs: c.at, ys: r.at.map(y => y + s.mt), mb: H - s.mt - h, chars: Math.round(c.size * PT / (s.body * .5)) };
+}
+
+/* Títulos cuja entrelinha é um número inteiro de intervalos da linha de base */
+function headings(body, lead) {
+  return [['Subtítulo', 1.25], ['Título de secção', 1.8], ['Título', 2.7]].map(([name, q]) => {
+    const size = Math.round(body * q * 2) / 2, k = Math.max(1, Math.ceil(size * 1.05 / lead - 1e-9));
+    return { name, size, k, lead: k * lead };
+  });
+}
+
+/* Procura as grelhas que melhor explicam as marcas. A pontuação desconta os acertos por acaso. */
+function fitGrid(marks, tolRatio = .006) {
+  const m = [...marks].sort((a, b) => a - b);
+  if (m.length < 4) return [];
+  const L = m[0], R = m[m.length - 1], W = R - L, inner = m.slice(1, -1), tol = W * tolRatio, out = [];
+  if (W <= 0) return [];
+  for (let n = 2; n <= 12; n++) {
+    let best = null;
+    for (let i = 0; i <= 160; i++) {
+      const g = W * i / 2000, t = tracks(W, n, g, L);
+      if (t.size < g || t.size <= 0) break;
+      const e = [];
+      t.at.forEach((x, j) => { if (j) e.push(x); if (j < n - 1 && g > 0) e.push(x + t.size); });
+      let hits = 0, err = 0;
+      inner.forEach(x => { const d = Math.min(...e.map(q => Math.abs(q - x))); if (d <= tol) hits++; err += Math.min(d, tol); });
+      const score = hits / inner.length - Math.min(1, e.length * 2 * tol / W) - .25 * err / (inner.length * tol) - .012 * n;
+      if (!best || score > best.score) best = { n, g, hits: hits + 2, of: m.length, score, L, R };
+    }
+    if (best) out.push(best);
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 4);
+}
+
+/* Cena: { W, H, unit:'mm'|'px', items:[{t:'line'|'rect'|'circle'|'ell'|'text'|'img', ...}] } */
+function toSVG(sc, preview) {
+  const st = o => (o.s ? ` stroke="${o.s}" stroke-width="${preview ? (o.pw || 1) : (o.sw || .1)}"${preview ? ' vector-effect="non-scaling-stroke"' : ''}${o.d ? ` stroke-dasharray="${preview ? '4 3' : (o.sw || .1) * 8 + ' ' + (o.sw || .1) * 6}"` : ''}` : '') + (o.o != null ? ` opacity="${o.o}"` : '');
+  const n = v => +v.toFixed(4);
+  const body = sc.items.map(o => {
+    const id = o.id != null && preview ? ` data-id="${o.id}"` : '';
+    switch (o.t) {
+      case 'line': return `<line x1="${n(o.x1)}" y1="${n(o.y1)}" x2="${n(o.x2)}" y2="${n(o.y2)}"${st(o)}/>`;
+      case 'rect': return `<rect${id} x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" fill="${o.f || 'none'}"${st(o)}/>`;
+      case 'ell': return `<ellipse${id} cx="${n(o.x)}" cy="${n(o.y)}" rx="${n(o.rx)}" ry="${n(o.ry)}" fill="${o.f || 'none'}"${st(o)}/>`;
+      case 'text': return `<text${id} x="${n(o.x)}" y="${n(o.y)}" font-family="Helvetica, Arial, sans-serif" font-size="${n(o.size)}"${o.b ? ' font-weight="700"' : ''} fill="${o.f || INK}">${esc(o.v)}</text>`;
+      case 'img': return `<image${id} x="${n(o.x)}" y="${n(o.y)}" width="${n(o.w)}" height="${n(o.h)}" preserveAspectRatio="none"${st(o)} href="${o.src}"/>`;
+    }
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(sc.W)} ${n(sc.H)}" width="${n(sc.W)}${sc.unit}" height="${n(sc.H)}${sc.unit}">\n${body}\n</svg>`;
+}
+
+const CP = { '€': 128, '‚': 130, '„': 132, '…': 133, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '™': 153 };
+const pdfStr = s => '(' + [...String(s)].map(c => { const k = CP[c] || c.charCodeAt(0); return k > 255 || k < 32 ? '?' : '\\()'.includes(c) ? '\\' + c : String.fromCharCode(k); }).join('') + ')';
+/* PDF vetorial à escala real. Imagens têm de vir em JPEG (data URL). Devolve uma cadeia binária. */
+function toPDF(sc, dec = s => atob(s)) {
+  const k = sc.unit === 'px' ? .75 : PT, n = v => (+v.toFixed(3)).toString(), Y = y => (sc.H - y) * k;
+  const rgb = h => [1, 3, 5].map(i => n(parseInt(h.slice(i, i + 2), 16) / 255)).join(' ');
+  const imgs = [], gs = {}; let c = '';
+  for (const o of sc.items) {
+    c += 'q\n';
+    if (o.o != null) { const g = 'G' + Math.round(o.o * 100); gs[g] = o.o; c += `/${g} gs\n`; }
+    if (o.s) c += `${rgb(o.s)} RG ${n((o.sw || .1) * k)} w\n` + (o.d ? `[${n((o.sw || .1) * 8 * k)} ${n((o.sw || .1) * 6 * k)}] 0 d\n` : '');
+    const paint = o.f && o.s ? 'B' : o.f ? 'f' : 'S';
+    if (o.f) c += rgb(o.f) + ' rg\n';
+    if (o.t === 'line') c += `${n(o.x1 * k)} ${n(Y(o.y1))} m ${n(o.x2 * k)} ${n(Y(o.y2))} l S\n`;
+    else if (o.t === 'rect') c += `${n(o.x * k)} ${n(Y(o.y + o.h))} ${n(o.w * k)} ${n(o.h * k)} re ${paint}\n`;
+    else if (o.t === 'ell') {
+      const x = o.x * k, y = Y(o.y), a = o.rx * k, b = o.ry * k, q = .5523;
+      const cv = (...v) => v.map(n).join(' ') + ' c ';
+      c += `${n(x + a)} ${n(y)} m ` + cv(x + a, y + b * q, x + a * q, y + b, x, y + b) + cv(x - a * q, y + b, x - a, y + b * q, x - a, y) + cv(x - a, y - b * q, x - a * q, y - b, x, y - b) + cv(x + a * q, y - b, x + a, y - b * q, x + a, y) + paint + '\n';
+    } else if (o.t === 'text') c += `${o.f ? '' : rgb(INK) + ' rg '}BT /${o.b ? 'F2' : 'F1'} ${n(o.size * k)} Tf ${n(o.x * k)} ${n(Y(o.y))} Td ${pdfStr(o.v)} Tj ET\n`;
+    else if (o.t === 'img') { imgs.push(o); c += `${n(o.w * k)} 0 0 ${n(o.h * k)} ${n(o.x * k)} ${n(Y(o.y + o.h))} cm /I${imgs.length} Do\n`; }
+    c += 'Q\n';
+  }
+  const g = Object.entries(gs).map(([a, v]) => `/${a} << /ca ${v} /CA ${v} >>`).join(' ');
+  const font = b => `<< /Type /Font /Subtype /Type1 /BaseFont /${b} /Encoding /WinAnsiEncoding >>`;
+  const obj = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(sc.W * k)} ${n(sc.H * k)}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << ${g} >> /XObject << ${imgs.map((_, i) => `/I${i + 1} ${7 + i} 0 R`).join(' ')} >> >> >>`,
+    `<< /Length ${c.length} >>\nstream\n${c}\nendstream`, font('Helvetica'), font('Helvetica-Bold'),
+    ...imgs.map(o => { const d = dec(o.src.split(',')[1]); return `<< /Type /XObject /Subtype /Image /Width ${o.iw} /Height ${o.ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${d.length} >>\nstream\n${d}\nendstream`; })];
+  let p = '%PDF-1.4\n'; const off = [];
+  obj.forEach((o, i) => { off.push(p.length); p += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const x = p.length;
+  return p + `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n${off.map(v => String(v).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${obj.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+}
+
+const ln = (x1, y1, x2, y2, s = BLUE, sw = .1, e = {}) => ({ t: 'line', x1, y1, x2, y2, s, sw, ...e });
+const rc = (x, y, w, h, f, e = {}) => ({ t: 'rect', x, y, w, h, f, ...e });
+
+function paperScene(s) {
+  const [W, H] = pageSize(s), m = s.m, st = s.step, it = [rc(0, 0, W, H, '#ffffff')], w = W - 2 * m, h = H - 2 * m;
+  if (w < st || h < st) return { W, H, unit: 'mm', items: it, err: 'O passo não cabe entre as margens. Reduz o passo ou a margem.' };
+  const L = (a, b, c, d, major) => it.push(ln(a, b, c, d, s.color, major ? s.sw * 2.5 : s.sw, { pw: major ? 1.6 : .7 }));
+  const dot = (x, y) => it.push({ t: 'ell', x, y, rx: s.dot / 2, ry: s.dot / 2, f: s.color });
+  const maj = i => s.major > 0 && i % s.major === 0;
+  if (s.type === 'quad' || s.type === 'pts') {
+    const nx = Math.floor(w / st + 1e-6), ny = Math.floor(h / st + 1e-6), x0 = (W - nx * st) / 2, y0 = (H - ny * st) / 2;
+    if (s.type === 'quad') { range(nx + 1, i => L(x0 + i * st, y0, x0 + i * st, y0 + ny * st, maj(i))); range(ny + 1, i => L(x0, y0 + i * st, x0 + nx * st, y0 + i * st, maj(i))); }
+    else range(ny + 1, j => range(nx + 1, i => dot(x0 + i * st, y0 + j * st)));
+  } else if (s.type === 'lin') { const ny = Math.floor(h / st + 1e-6); range(ny + 1, i => L(m, m + i * st, W - m, m + i * st, maj(i))); }
+  else {
+    /* Isométrico: triângulos equiláteros de lado st, com um dos eixos na vertical */
+    const dx = st * Math.sqrt(3) / 2, nx = Math.floor(w / dx + 1e-6), x0 = (W - nx * dx) / 2, x1 = x0 + nx * dx, y0 = m, y1 = H - m;
+    if (s.type === 'isop') range(nx + 1, i => { for (let y = y0 + (i % 2) * st / 2; y <= y1 + 1e-6; y += st) dot(x0 + i * dx, y); });
+    else {
+      range(nx + 1, i => L(x0 + i * dx, y0, x0 + i * dx, y1));
+      const t = Math.tan(Math.PI / 6), rise = (x1 - x0) * t;
+      const clip = (b, k) => { let xa = x0, xb = x1; const a1 = (y0 - b) / k + x0, a2 = (y1 - b) / k + x0; xa = Math.max(xa, Math.min(a1, a2)); xb = Math.min(xb, Math.max(a1, a2)); if (xb - xa > 1e-6) L(xa, b + k * (xa - x0), xb, b + k * (xb - x0)); };
+      for (let i = -Math.ceil(rise / st); y0 + i * st <= y1; i++) clip(y0 + i * st, t);
+      for (let i = 0; y0 + i * st <= y1 + rise; i++) clip(y0 + i * st, -t);
+    }
+  }
+  return { W, H, unit: 'mm', items: it };
+}
+</script>
+
+<script>
+/* Interface */
+const $ = q => document.querySelector(q);
+const fmtOpts = Object.entries(FORMATS).map(([k, v]) => [k, v[0]]);
+const N = (k, l, min, max, step = 1, w) => ({ y: 'num', k, l, min, max, step, w });
+const Sel = (k, l, o, w = 1) => ({ y: 'sel', k, l, o, w });
+const Chk = (k, l) => ({ y: 'chk', k, l });
+const Chips = (k, l, o) => ({ y: 'chips', k, l, o });
+const Btn = (l, fn) => ({ y: 'btn', l, fn });
+const Hint = v => ({ y: 'hint', v });
+const page = s => [Sel('fmt', 'Formato', fmtOpts), ...(s.fmt === 'x' ? [N('pw', 'Largura (mm)', 20, 3000, 1), N('ph', 'Altura (mm)', 20, 3000, 1)] : []), Chk('land', 'Horizontal')];
+const row = c => '<tr>' + c.map(x => `<td>${x}</td>`).join('') + '</tr>';
+const table = (h, rows) => `<table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${rows.map(row).join('')}</table>`;
+const blank = (W, H, unit = 'mm') => [rc(0, 0, W, H, '#ffffff')];
+const media = {};   /* imagens abertas; ficam só na memória */
+const RATIOS = { '1:1': 1, '5:4': 5 / 4, '4:3': 4 / 3, '3:2': 3 / 2, 'A (√2)': Math.SQRT2, 'Áurea': (1 + Math.sqrt(5)) / 2, '16:9': 16 / 9, '2:1': 2, '21:9': 21 / 9, '4:5': 4 / 5, '3:4': 3 / 4, '2:3': 2 / 3, '9:16': 9 / 16 };
+const FC = ['#0f76b5', '#c8321f', '#1c7434', '#8a4fa3', '#b36b00', '#17222b'];
+
+const SAMPLE = [[3, 'O ritmo da página'],
+  [2, 'Uma medida para tudo'],
+  [0, 'Cada linha de texto assenta num intervalo da grelha. Quando duas colunas seguem o mesmo intervalo, as linhas ficam lado a lado e o olhar passa de uma para a outra sem tropeçar.'],
+  [0, 'A entrelinha é a primeira decisão. Depende da letra, do corpo e do comprimento da linha, e só se confirma no papel, impressa à escala real.'],
+  [1, 'Títulos com espaço certo'],
+  [0, 'Um título pode ser muito maior do que o texto e continuar na grelha. Basta que a sua entrelinha ocupe dois ou três intervalos inteiros. Quando o título termina, o texto retoma o passo.'],
+  [0, 'As imagens seguem a mesma regra. Começam no topo de uma linha, acabam na base de outra e a legenda entra no intervalo seguinte.'],
+  [2, 'O que sobra vai para baixo'],
+  [0, 'A altura da página raramente é um múltiplo da entrelinha. A diferença passa para a margem de fundo, onde ninguém a nota, e a última linha fica encostada ao limite.']];
+const T = {
+  gerstner: {
+    name: 'Gerstner',
+    def: { fmt: 'a4', land: false, pw: 200, ph: 200, mt: 10, mb: 10, ml: 10, mr: 10, unit: 'larg', lead: 12, per: 1, N: 58, g: 2, cols: [1, 2, 3, 4, 5, 6], rows: [1, 2, 3, 4, 6], full: true, hi: 3 },
+    form: s => [
+      ['Campo', N('N', 'Total (unidades)', 3, 400), N('g', 'Goteira (unidades)', 0, 20), Chips('cols', 'Divisões em colunas', range(12, i => i + 1)), Chips('rows', 'Divisões em linhas', range(12, i => i + 1)), Sel('hi', 'Destacar', [[0, 'Nenhuma'], ...s.cols.map(n => [n, n + (n > 1 ? ' colunas' : ' coluna')])]), Chk('full', 'Usar a altura da página')],
+      ['Unidade', Sel('unit', 'A unidade vem de', [['larg', 'Largura entre margens'], ['ent', 'Entrelinha do texto']]), ...(s.unit === 'ent' ? [N('lead', 'Entrelinha (pt)', 2, 200, .1), N('per', 'Unidades por linha', 1, 6)] : [])],
+      ['Página', ...page(s), N('mt', 'Topo (mm)', 0, 500, .5), N('mb', 'Fundo (mm)', 0, 500, .5), N('ml', 'Esquerda (mm)', 0, 500, .5), N('mr', 'Direita (mm)', 0, 500, .5)]
+    ],
+    scene(s) {
+      const r = gerstner(s), it = blank(r.W, r.H), sc = { W: r.W, H: r.H, unit: 'mm', items: it, err: r.err };
+      if (r.err) return sc;
+      const x0 = s.ml, y0 = s.mt, { u, fw, fh } = r;
+      if (r.cols.includes(s.hi)) { const t = tracks(fw, s.hi, s.g * u, x0); t.at.forEach(x => it.push(rc(x, y0, t.size, fh, '#1d8fd1', { o: .16 }))); }
+      r.rows.forEach(n => { const t = tracks(fh, n, s.g * u, y0); t.at.forEach((y, i) => { if (i) it.push(ln(x0, y, x0 + fw, y, '#8fc3e3')); if (i < n - 1) it.push(ln(x0, y + t.size, x0 + fw, y + t.size, '#8fc3e3')); }); });
+      [...r.cols].sort((a, b) => (a === s.hi) - (b === s.hi)).forEach(n => { const t = tracks(fw, n, s.g * u, x0), h = n === s.hi, c = h ? RED : BLUE, e = { pw: h ? 1.6 : 1 }; t.at.forEach((x, i) => { if (i) it.push(ln(x, y0, x, y0 + fh, c, .1, e)); if (i < n - 1) it.push(ln(x + t.size, y0, x + t.size, y0 + fh, c, .1, e)); }); });
+      it.push(rc(x0, y0, fw, fh, null, { s: INK, sw: .15, pw: 1.4 }));
+      return sc;
+    },
+    info(s) {
+      const r = gerstner(s); let h = '';
+      if (!r.err) {
+        h += `<h2>Medidas</h2><p>1 unidade = ${nf(r.u, 3)} mm (${nf(r.u * PT, 2)} pt). Campo de ${s.N} × ${r.M} unidades, ${nf(r.fw)} × ${nf(r.fh)} mm.</p>`;
+        const bad = [...r.badC.map(n => n + ' col.'), ...r.badR.map(n => n + ' lin.')];
+        if (bad.length) h += `<p class="err">Não fecham em unidades inteiras: ${bad.join(', ')}. Vê os totais abaixo.</p>`;
+        h += table(['Colunas', 'Unid.', 'mm', 'pt'], r.cols.map(n => { const c = (s.N + s.g) / n - s.g; return [n, c, nf(c * r.u), nf(c * r.u * PT, 1)]; }));
+      }
+      const all = totals(s.cols, s.g, 1000), fits = s.unit === 'ent' && r.maxN ? all.filter(x => x <= r.maxN).slice(-4) : all.slice(0, 5);
+      h += `<h2>Totais que funcionam</h2><p>Para ${s.cols.join(', ')} colunas com goteira de ${s.g}${s.unit === 'ent' ? ', os maiores que cabem na página' : ''}.</p>`;
+      h += fits.length ? table(['Total', 'Colunas (unid.)', ''], fits.map(t => [t, s.cols.map(n => (t + s.g) / n - s.g).join(' · '), t === s.N ? 'em uso' : `<button class="b" data-set="N:${t}">Usar</button>`])) : '<p class="err">Nenhum total cabe. Escolhe menos divisões ou reduz a goteira.</p>';
+      if (!fits.length && s.unit === 'ent' && all.length) { const p = range(6, i => i + 1).find(p => all[0] <= Math.floor(r.uw / (s.lead / PT / p) + 1e-6)); if (p) h += `<p>Também podes dividir cada linha de texto em mais unidades.</p><button class="b" data-set="per:${p};N:${all[0]}">Usar ${p} por linha e total de ${all[0]}</button>`; }
+      return h;
+    },
+    copy(s) {
+      const r = gerstner(s); if (r.err) return null;
+      return `InDesign: ${s.N} × ${r.M} unidades\nPágina: ${nf(r.W)} × ${nf(r.H)} mm\nMargens: topo ${nf(s.mt, 3)} | fundo ${nf(r.H - s.mt - r.fh, 3)} | esquerda ${nf(s.ml, 3)} | direita ${nf(r.W - s.ml - r.fw, 3)} mm\nGoteira: ${nf(s.g * r.u, 3)} mm\nColunas: ${r.cols.join(', ')}\nLinhas: ${r.rows.join(', ')}\nEm cada divisão: Layout > Create Guides, com Fit Guides to: Margins. Usa uma camada por divisão.`;
+    }
+  },
+
+  raiox: {
+    name: 'Raio-X',
+    def: { ax: 'x', mx: [], my: [], snap: true, pick: { x: 0, y: 0 }, real: 0, show: true, both: true, img: true, op: 100 },
+    form: s => [
+      ['Imagem', { y: 'file', l: media.raiox ? 'Trocar imagem' : 'Abrir imagem' }, Btn('Usar exemplo', () => { sample(); }), Hint('Também podes arrastar ou colar uma imagem. Não sai do teu computador.')],
+      ...(media.raiox ? [['Ver', Btn(s.img ? 'Esconder imagem' : 'Mostrar imagem', () => { S.raiox.img = !S.raiox.img; }), Btn(s.op > 20 ? 'Imagem ténue' : 'Imagem normal', () => { const s = S.raiox; s.op = s.op > 20 ? 15 : 100; s.img = true; }), { y: 'rng', k: 'op', l: 'Opacidade da imagem' }, Chk('both', 'Mostrar os dois eixos ao mesmo tempo'), Chk('show', 'Mostrar grelha proposta')],
+      ['Marcas', Sel('ax', 'Marcar', [['x', 'Verticais (colunas)'], ['y', 'Horizontais (linhas)']]), Chk('snap', 'Colar à aresta mais próxima'), Btn('Detetar arestas', () => { const s = S.raiox, k = 'm' + s.ax; s[k] = detect(s.ax); s.pick[s.ax] = 0; }), Btn('Limpar marcas', () => { const s = S.raiox; s['m' + s.ax] = []; s.pick[s.ax] = 0; }), Hint('Clica numa aresta para a marcar. Clica numa marca para a apagar. Só mexes no eixo escolhido acima; o outro aparece a tracejado. A primeira e a última marca definem os limites da grelha.')],
+      ['Medida', N('real', 'Largura real (mm), se souberes', 0, 5000, 1, 1)]] : [])
+    ],
+    cands: (s, ax = s.ax) => fitGrid(s['m' + ax]),
+    axes: s => s.both ? ['x', 'y'] : [s.ax],
+    scene(s, ex) {
+      const m = media.raiox;
+      if (!m) return { W: 210, H: 297, unit: 'mm', items: [], empty: '<strong>Abre um cartaz, uma página ou uma captura de ecrã</strong><br>Marca as arestas e a app procura a grelha que melhor encaixa.' };
+      const it = ex ? [] : [rc(0, 0, m.w, m.h, '#ffffff')];
+      if (!ex && s.img) it.push({ t: 'img', x: 0, y: 0, w: m.w, h: m.h, src: m.src, o: s.op / 100 });
+      if (s.show || ex) {
+        /* com os dois eixos desenha só os módulos; com um, faixas inteiras */
+        const g = a => { const c = this.axes(s).includes(a) && this.cands(s, a)[s.pick[a]]; return c ? tracks(c.R - c.L, c.n, c.g, c.L) : null; }, X = g('x'), Y = g('y');
+        if (X || Y) (Y || { at: [0] }).at.forEach(y => (X || { at: [0] }).at.forEach(x => it.push(rc(x, y, X ? X.size : m.w, Y ? Y.size : m.h, BLUE, { o: .24 }))));
+      }
+      if (!ex) this.axes(s).sort(a => a === s.ax ? 1 : -1).forEach(a => { const e = a === s.ax ? { pw: 2 } : { pw: 1.5, d: true }; s['m' + a].forEach(p => it.push(a === 'x' ? ln(p, 0, p, m.h, RED, 1, e) : ln(0, p, m.w, p, RED, 1, e))); });
+      if (ex && s.real > 0) { const q = s.real / m.w; it.forEach(o => { o.x *= q; o.y *= q; o.w *= q; o.h *= q; }); return { W: m.w * q, H: m.h * q, unit: 'mm', items: it }; }
+      return { W: m.w, H: m.h, unit: 'px', items: it };
+    },
+    unit(s, a) { const m = media.raiox, real = s.real > 0; return v => nf(v * (real ? s.real / m.w : 100 / (a === 'x' ? m.w : m.h)), real ? 1 : 2) + (real ? ' mm' : '%'); },
+    info(s) {
+      if (!media.raiox) return '';
+      return this.axes(s).map(a => {
+        const k = s['m' + a], w = a === 'x' ? 'Colunas' : 'Linhas', u = this.unit(s, a);
+        if (k.length < 4) return `<h2>${w}</h2><p>${k.length} ${k.length === 1 ? 'marca' : 'marcas'}. São precisas pelo menos 4: os dois limites e duas arestas no meio.</p>`;
+        return `<h2>${w}</h2>` + table(['Número', 'Goteira', 'Marcas certas', ''], this.cands(s, a).map((x, i) => [x.n, u(x.g), `${x.hits} de ${x.of}`, i === s.pick[a] ? 'à vista' : `<button class="b" data-set="pick.${a}:${i}">Ver</button>`]));
+      }).join('') + '<p>Uma grelha que encaixa é uma hipótese. Não prova que tenha sido a usada.</p>';
+    },
+    copy(s) {
+      if (!media.raiox) return null; const m = media.raiox;
+      return this.axes(s).map(a => { const c = this.cands(s, a)[s.pick[a]]; if (!c) return ''; const W = a === 'x' ? m.w : m.h, u = this.unit(s, a), z = tracks(c.R - c.L, c.n, c.g).size; return `${c.n} ${a === 'x' ? 'colunas' : 'linhas'}\nMargem ${a === 'x' ? 'esquerda' : 'de topo'}: ${u(c.L)}\nMargem ${a === 'x' ? 'direita' : 'de fundo'}: ${u(W - c.R)}\n${a === 'x' ? 'Largura' : 'Altura'} do módulo: ${u(z)}\nGoteira: ${u(c.g)}`; }).filter(Boolean).join('\n\n') || null;
+    },
+    exportable: s => !!(media.raiox && T.raiox.axes(s).some(a => T.raiox.cands(s, a).length)),
+    bind(svg, s) {
+      const m = media.raiox; if (!m) return;
+      svg.style.cursor = 'crosshair';
+      svg.onpointerdown = e => {
+        const p = point(svg, e), v = s.ax === 'x', k = 'm' + s.ax, max = v ? m.w : m.h; let q = v ? p.x : p.y;
+        if (p.x < 0 || p.y < 0 || p.x > m.w || p.y > m.h) return;
+        const near = max * .008, i = s[k].findIndex(a => Math.abs(a - q) < near);
+        if (i >= 0) s[k].splice(i, 1);
+        else { if (s.snap) { const pr = profile(s.ax), a = Math.max(1, Math.round(q - near * 1.5)), b = Math.min(max - 1, Math.round(q + near * 1.5)); let bst = q, bv = 0; for (let j = a; j <= b; j++) if (pr[j] > bv) { bv = pr[j]; bst = j; } if (bv > 3) q = bst; } s[k].push(q); }
+        s.pick[s.ax] = 0; draw();
+      };
+    }
+  },
+
+  pagina: {
+    name: 'Página e linha de base',
+    def: { preset: '', fmt: 'a4', land: false, pw: 200, ph: 260, dbl: false, mt: 15, mb: 15, mi: 15, me: 15, cols: 2, g: 5, rows: 1, rg: 4, body: 9.5, lead: 13, close: true, snap: false, gl: 1, base: true, link: false, sample: true },
+    form: s => [
+      ['Texto', N('body', 'Corpo (pt)', 3, 300, .25), N('lead', 'Entrelinha (pt)', 3, 400, .25), Chk('sample', 'Mostrar texto de exemplo'), Chk('base', 'Mostrar linha de base'), Chk('snap', 'Alinhar os módulos à linha de base'), ...(s.snap ? [] : [Chk('close', 'Fechar em linhas inteiras')])],
+      ['Página', Sel('preset', 'Partir de', [['', 'Escolher…'], ['a4', 'A4, 12 colunas'], ['a5', 'A5 horizontal, 4 colunas'], ['q', 'Quadrado 280, 15 colunas'], ['livro', 'Livro 170 × 240, páginas duplas'], ['cartaz', 'Cartaz 50 × 70, 6 colunas']]), ...page(s), Chk('dbl', 'Páginas duplas')],
+      ['Margens (mm)', Chk('link', 'Iguais nos quatro lados'), N('mt', 'Topo', 0, 500, .5), N('mb', 'Fundo (mínimo)', 0, 500, .5), N('mi', s.dbl ? 'Interior' : 'Esquerda', 0, 500, .5), N('me', s.dbl ? 'Exterior' : 'Direita', 0, 500, .5)],
+      ['Colunas e linhas', N('cols', 'Colunas', 1, 48), N('g', 'Goteira (mm)', 0, 200, .5), N('rows', 'Linhas', 1, 48), s.snap ? N('gl', 'Intervalo (linhas de texto)', 0, 10) : N('rg', 'Intervalo (mm)', 0, 200, .5)]
+    ],
+    onset(s, k) {
+      const m = ['mt', 'mb', 'mi', 'me'];
+      if (s.link && (k === 'link' || m.includes(k))) { const v = k === 'link' ? s.mt : s[k]; m.forEach(q => { s[q] = v; const e = q !== k && $(`#form [data-k="${q}"]`); if (e) e.value = v; }); }
+      if (k !== 'preset' || !s.preset) return;
+      s.link = false; s.snap = true; s.gl = 1;
+      Object.assign(s, { a4: { fmt: 'a4', land: false, dbl: false, mt: 15, mb: 15, mi: 15, me: 15, cols: 12, g: 4, rows: 6, body: 10, lead: 12 }, a5: { fmt: 'a5', land: true, dbl: false, mt: 10, mb: 10, mi: 10, me: 10, cols: 4, g: 4, rows: 4, body: 9, lead: 11 }, q: { fmt: 'q280', land: false, dbl: false, mt: 14, mb: 14, mi: 14, me: 14, cols: 15, g: 4, rows: 6, body: 10, lead: 12 }, livro: { fmt: 'livro', land: false, dbl: true, mt: 18, mb: 24, mi: 18, me: 22, cols: 2, g: 5, rows: 6, body: 10, lead: 13 }, cartaz: { fmt: 'c50', land: false, dbl: false, mt: 25, mb: 25, mi: 25, me: 25, cols: 6, g: 8, rows: 8, body: 24, lead: 30 } }[s.preset]);
+      s.preset = '';
+    },
+    /* Texto de exemplo: agrupa colunas até a linha ter leitura confortável e assenta cada linha num intervalo */
+    text(s, r, x0, first) {
+      const it = [], H = headings(s.body, s.lead), W = n => r.cw * n + s.g * (n - 1), f = v => v / PT;
+      const span = range(s.cols, i => i + 1).find(n => s.cols % n === 0 && W(n) * PT / (s.body * .5) >= 45) || s.cols;
+      const put = (v, x, row, size, b) => it.push({ t: 'text', x: x0 + x, y: s.mt + row * r.lead, size: f(size), v, b, f: INK });
+      let top = 0, n = 0;
+      if (first) { const h = H[2]; wrap(SAMPLE[0][1], h.size, r.uw * PT, true).lines.forEach(v => { if (top + h.k <= r.L) put(v, 0, top += h.k, h.size, true); }); top++; }
+      for (let c = 0; c < s.cols; c += span) {
+        let row = top, stop = false;
+        while (!stop && row < r.L) {
+          const [y, v] = SAMPLE[1 + n % (SAMPLE.length - 1)], h = y ? H[y - 1] : { size: s.body, k: 1 }, L = this.rest || wrap(v, h.size, W(span) * PT, !!y).lines; this.rest = null;
+          if (y && row + h.k * L.length + 2 > r.L) break;
+          for (let i = 0; i < L.length; i++) { if (row + h.k > r.L) { this.rest = L.slice(i); stop = true; break; } put(L[i], r.xs[c], row += h.k, h.size, !!y); }
+          if (!stop) { n++; if (!y) row++; }
+        }
+      }
+      this.rest = null; return it;
+    },
+    scene(s, ex) {
+      const r = pageGrid(s), k = s.dbl ? 2 : 1, sc = { W: r.W * k, H: r.H, unit: 'mm', items: blank(r.W * k, r.H), err: r.err }, it = sc.items;
+      if (r.err) return sc;
+      range(k, p => {
+        const x0 = p * r.W + (s.dbl && p === 0 ? s.me : s.mi);
+        r.ys.forEach(y => r.xs.forEach(x => it.push(rc(x0 + x, y, r.cw, r.rh, BLUE, { o: .15 }))));
+        r.ys.forEach(y => r.xs.forEach(x => it.push(rc(x0 + x, y, r.cw, r.rh, null, { s: BLUE }))));
+        if (s.base) range(r.L, i => it.push(ln(x0, s.mt + (i + 1) * r.lead, x0 + r.uw, s.mt + (i + 1) * r.lead, '#e39a92', .06, { pw: .6 })));
+        it.push(rc(x0, s.mt, r.uw, r.h, null, { s: INK, sw: .12 }));
+        if (s.sample && !ex) it.push(...this.text(s, r, x0, p === 0));
+      });
+      if (s.dbl) it.push(ln(r.W, 0, r.W, r.H, '#9fafb9', .1));
+      return sc;
+    },
+    info(s) {
+      const r = pageGrid(s); if (r.err) return '';
+      const mm = v => `${nf(v)} mm / ${nf(v * PT)} pt`;
+      return '<h2>Linha de base</h2>' + table(['', ''], [['Início, a contar da margem de topo', nf(s.lead) + ' pt'], ['Incremento', nf(s.lead) + ' pt'], ['Primeira linha na caixa de texto', `Fixed, Min ${nf(s.lead)} pt`], ['Linhas que cabem', r.L + (s.snap && r.L < pageGrid({ ...s, snap: false, close: true, rows: 1 }).L ? ` (${pageGrid({ ...s, snap: false, close: true, rows: 1 }).L} sem módulos)` : '')], ['Margem de fundo certa', mm(r.mb)]])
+        + '<h2>Títulos que ficam na grelha</h2>' + table(['Estilo', 'Corpo', 'Entrelinha', 'Intervalos'], headings(s.body, s.lead).map(h => [h.name, nf(h.size) + ' pt', nf(h.lead) + ' pt', h.k]))
+        + '<h2>Colunas e módulos</h2>' + table(['', ''], [['Coluna', mm(r.cw)], ['Altura do módulo', mm(r.rh) + (r.rl ? ` (${r.rl} linhas de texto)` : '')], ['Caracteres por coluna', 'cerca de ' + r.chars]])
+        + '<p>O texto de exemplo junta colunas até ter linhas confortáveis e não sai nos ficheiros exportados.</p>';
+    },
+    guide(s) {
+      const r = pageGrid(s); if (r.err) return ''; const h = headings(s.body, s.lead), L = nf(s.lead);
+      return `<h2 class="s">Montar no InDesign</h2><p>Os valores são os da grelha acima.</p><ol>
+        <li><strong>Margens.</strong> Em Layout > Margins and Columns, põe ${nf(s.mt, 3)} mm no topo, ${nf(r.mb, 3)} mm no fundo, ${nf(s.mi, 3)} mm ${s.dbl ? 'no interior' : 'à esquerda'} e ${nf(s.me, 3)} mm ${s.dbl ? 'no exterior' : 'à direita'}, com ${s.cols} ${s.cols > 1 ? 'colunas' : 'coluna'} e goteira de ${nf(s.g, 3)} mm.</li>
+        <li><strong>Linha de base.</strong> Em Preferences > Grids, escolhe Relative To: Top Margin, com Start ${L} pt e Increment Every ${L} pt.</li>
+        <li><strong>Primeira linha.</strong> Na caixa de texto, em Object > Text Frame Options > Baseline Options, escolhe First Baseline Offset: Fixed, com Min ${L} pt. A caixa começa na margem de topo e sem recuo superior.</li>
+        <li><strong>Texto.</strong> No estilo de parágrafo, usa ${nf(s.body)}/${L} pt e alinha todas as linhas à grelha (Align to Baseline Grid).</li>
+        <li><strong>Títulos.</strong> ${h.map(x => `${x.name}: ${nf(x.size)}/${nf(x.lead)} pt`).join('. ')}. Dá-lhes espaço antes e depois em múltiplos de ${L} pt.</li>
+        <li><strong>Confirmar.</strong> Ativa View > Grids & Guides > Show Baseline Grid e verifica um título com duas linhas. Se o texto saltar uma linha sim, outra não, a entrelinha do estilo é maior do que ${L} pt.</li></ol>`.replace('Grids & Guides', 'Grids &amp; Guides');
+    },
+    copy(s) { const r = pageGrid(s); return r.err ? null : `InDesign\nPágina: ${nf(r.W)} × ${nf(r.H)} mm${s.dbl ? ', páginas opostas' : ''}\nMargens: topo ${nf(s.mt, 3)} | fundo ${nf(r.mb, 3)} | ${s.dbl ? 'interior' : 'esquerda'} ${nf(s.mi, 3)} | ${s.dbl ? 'exterior' : 'direita'} ${nf(s.me, 3)} mm\nColunas: ${s.cols}, goteira ${nf(s.g, 3)} mm\nLinhas: ${s.rows}, goteira ${nf(r.rg, 3)} mm\nLinha de base: Relative To Top Margin | Start ${nf(s.lead)} pt | Increment Every ${nf(s.lead)} pt\nPrimeira linha: First Baseline Offset Fixed | Min ${nf(s.lead)} pt\nTexto: ${nf(s.body)}/${nf(s.lead)} pt\n${headings(s.body, s.lead).map(h => `${h.name}: ${nf(h.size)}/${nf(h.lead)} pt`).join('\n')}`; }
+  },
+
+  web: {
+    name: 'Web',
+    def: { i: 2, bp: [{ n: 'Telemóvel', w: 390, c: 4, g: 16, m: 16, x: 0 }, { n: 'Tablet', w: 768, c: 8, g: 24, m: 32, x: 0 }, { n: 'Computador', w: 1280, c: 12, g: 24, m: 48, x: 1200 }] },
+    form: s => { const p = `bp.${s.i}.`; return [
+      ['Larguras', Sel('i', 'A editar', s.bp.map((b, i) => [i, `${b.n} (${b.w} px)`])), ...(s.bp.length < 6 ? [Btn('Acrescentar', () => { const s = S.web, b = s.bp[s.bp.length - 1]; s.bp.push({ ...b, n: 'Largura ' + (s.bp.length + 1), w: Math.min(7680, b.w + 320) }); s.i = s.bp.length - 1; })] : []), ...(s.bp.length > 1 ? [Btn('Remover esta', () => { const s = S.web; s.bp.splice(s.i, 1); s.i = Math.max(0, s.i - 1); })] : [])],
+      [s.bp[s.i].n, { y: 'txt', k: p + 'n', l: 'Nome', w: 1 }, N(p + 'w', 'Ecrã (px)', 200, 7680), N(p + 'c', 'Colunas', 1, 24), N(p + 'g', 'Goteira (px)', 0, 200), N(p + 'm', 'Margem (px)', 0, 800), N(p + 'x', 'Largura máxima do conteúdo, com margens (px, 0 = sem limite)', 0, 7680, 1, 1)]
+    ]; },
+    calc(b) { const box = b.x ? Math.min(b.x, b.w) : b.w, inner = box - 2 * b.m, t = tracks(inner, b.c, b.g, (b.w - inner) / 2); return { inner, ...t }; },
+    scene(s) {
+      const b = s.bp[s.i], r = this.calc(b), H = Math.round(b.w < 600 ? b.w * 1.9 : b.w * .62), sc = { W: b.w, H, unit: 'px', items: blank(b.w, H) };
+      if (r.size <= 0) sc.err = 'As margens e goteiras não deixam espaço para as colunas.'; else r.at.forEach(x => sc.items.push(rc(x, 0, r.size, H, BLUE, { o: .2 })));
+      return sc;
+    },
+    css(s) {
+      const v = b => `--colunas: ${b.c}; --goteira: ${b.g}px; --margem: ${b.m}px; --maximo: ${b.x ? b.x + 'px' : 'none'};`, l = [...s.bp].sort((a, b) => a.w - b.w);
+      return `.grelha {\n  ${v(l[0]).split('; ').join(';\n  ')}\n  display: grid;\n  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));\n  column-gap: var(--goteira);\n  box-sizing: border-box;\n  max-width: var(--maximo);\n  margin-inline: auto;\n  padding-inline: var(--margem);\n}\n` + l.slice(1).map(b => `\n@media (min-width: ${b.w}px) {\n  .grelha { ${v(b)} }\n}\n`).join('');
+    },
+    info(s) { const r = this.calc(s.bp[s.i]); return (r.size > 0 ? `<h2>Medidas</h2><p>Coluna de ${nf(r.size)} px, conteúdo de ${nf(r.inner)} px.</p>` : '') + `<h2>CSS</h2><pre tabindex="0">${esc(this.css(s))}</pre>`; },
+    copyLabel: 'Copiar CSS', copy(s) { return this.css(s); },
+    extra: [['Copiar medidas Figma', s => s.bp.map(b => { const r = T.web.calc(b); return `${b.n}: frame ${b.w} px | Layout guide > Columns | Count ${b.c} | Type Stretch | Margin ${nf((b.w - r.inner) / 2)} | Gutter ${b.g}`; }).join('\n')]]
+  },
+
+  prop: {
+    name: 'Proporções',
+    def: { mode: 'cmp', w: 1920, h: 1080, sel: ['1:1', '4:3', 'A (√2)', '16:9'], r: '4:5', how: 'cut', px: 50, py: 50, bg: '#ffffff', rw: 1080, fmt: 'image/png' },
+    form: s => [
+      ['Modo', Sel('mode', 'O que queres fazer', [['cmp', 'Comparar proporções'], ['img', 'Recortar ou encaixar uma imagem']])],
+      ...(s.mode === 'cmp' ? [['Comparar', Chips('sel', 'Molduras com a mesma área', Object.keys(RATIOS))], ['Descobrir uma proporção', N('w', 'Largura', 1, 100000), N('h', 'Altura', 1, 100000)]]
+        : [['Imagem', { y: 'file', l: media.prop ? 'Trocar imagem' : 'Abrir imagem' }, Sel('r', 'Proporção', Object.keys(RATIOS).map(k => [k, k])), Sel('how', 'Método', [['cut', 'Recortar'], ['pad', 'Encaixar com fundo']]), ...(s.how === 'cut' ? [{ y: 'rng', k: 'px', l: 'Posição horizontal' }, { y: 'rng', k: 'py', l: 'Posição vertical' }] : [{ y: 'col', k: 'bg', l: 'Fundo' }]), N('rw', 'Largura final (px)', 16, 8000), Sel('fmt', 'Ficheiro', [['image/png', 'PNG'], ['image/jpeg', 'JPEG'], ['image/webp', 'WebP']], 0)]])
+    ],
+    near: v => Object.entries(RATIOS).sort((a, b) => Math.abs(Math.log(a[1] / v)) - Math.abs(Math.log(b[1] / v)))[0],
+    render(s, W) {
+      const m = media.prop, H = Math.max(1, Math.round(W / RATIOS[s.r])), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
+      if (s.how === 'pad' || s.fmt === 'image/jpeg') { x.fillStyle = s.how === 'pad' ? s.bg : '#fff'; x.fillRect(0, 0, W, H); }
+      const k = (s.how === 'cut' ? Math.max : Math.min)(W / m.fw, H / m.fh), w = m.fw * k, h = m.fh * k, a = s.how === 'cut' ? [s.px, s.py] : [50, 50];
+      x.imageSmoothingQuality = 'high'; x.drawImage(m.el, (W - w) * a[0] / 100, (H - h) * a[1] / 100, w, h); return c;
+    },
+    scene(s) {
+      if (s.mode === 'img') { if (!media.prop) return { W: 210, H: 297, unit: 'mm', items: [], empty: '<strong>Abre uma imagem</strong><br>Depois escolhe a proporção e a largura final.' }; const c = this.render(s, Math.min(1000, s.rw)); return { W: c.width, H: c.height, unit: 'px', items: [{ t: 'img', x: 0, y: 0, w: c.width, h: c.height, src: c.toDataURL() }] }; }
+      const it = blank(300, 230);
+      s.sel.forEach((k, i) => { const w = 130 * Math.sqrt(RATIOS[k]), h = 130 / Math.sqrt(RATIOS[k]), c = FC[i % 6]; it.push(rc(150 - w / 2, 108 - h / 2, w, h, null, { s: c, sw: .5, pw: 2 }), rc(8 + (i % 7) * 41, 211 + Math.floor(i / 7) * 9, 4, 4, c), { t: 'text', x: 14 + (i % 7) * 41, y: 214.6 + Math.floor(i / 7) * 9, size: 4.6, v: k.replace('√', 'raiz '), f: INK }); });
+      return { W: 300, H: 230, unit: 'mm', items: it };
+    },
+    info(s) {
+      if (s.mode === 'img') return media.prop ? `<h2>Resultado</h2><p>${s.rw} × ${Math.round(s.rw / RATIOS[s.r])} px. Original: ${media.prop.fw} × ${media.prop.fh} px.</p>${s.rw > media.prop.fw ? '<p class="err">A largura final é maior do que o original. A imagem pode perder nitidez.</p>' : ''}` : '';
+      const v = s.w / s.h, d = gcd(Math.round(s.w), Math.round(s.h)), n = this.near(v), off = Math.abs(n[1] / v - 1) * 100;
+      return `<h2>${Math.round(s.w) / d}:${Math.round(s.h) / d}</h2><p>${nf(v, 4)} de largura por 1 de altura. ${off < .05 ? `É ${esc(n[0])}.` : `A mais próxima é ${esc(n[0])}, com ${nf(off, 1)}% de diferença.`}</p>` + table(['Proporção', `Altura para ${nf(s.w)}`, `Largura para ${nf(s.h)}`], s.sel.map(k => [k, nf(s.w / RATIOS[k], 1), nf(s.h * RATIOS[k], 1)]));
+    },
+    noexport: s => s.mode === 'img',
+    extra: [['Guardar imagem', s => { if (!media.prop) return null; T.prop.render(s, Math.round(s.rw)).toBlob(b => { save(b, 'imagem-' + s.r.replace(/[^\w]+/g, 'x') + ({ 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' }[b.type])); }, s.fmt, .92); return true; }, s => s.mode === 'img' && media.prop]]
+  },
+
+  papel: {
+    name: 'Papel',
+    def: { type: 'quad', fmt: 'a4', land: false, pw: 200, ph: 200, m: 10, step: 5, major: 5, sw: .1, dot: .4, color: '#7fb2d3' },
+    form: s => [['Papel', Sel('type', 'Tipo', [['quad', 'Quadriculado'], ['pts', 'Pontos'], ['lin', 'Linhas'], ['iso', 'Isométrico'], ['isop', 'Pontos isométricos']]), N('step', 'Passo (mm)', 1, 200, .5), /p/.test(s.type) && s.type !== 'lin' ? N('dot', 'Ponto (mm)', .1, 5, .1) : N('sw', 'Traço (mm)', .02, 3, .02), ...(s.type === 'quad' || s.type === 'lin' ? [N('major', 'Reforçar a cada (0 = não)', 0, 50)] : []), { y: 'col', k: 'color', l: 'Cor' }], ['Folha', ...page(s), N('m', 'Margem (mm)', 0, 200, .5)]],
+    scene: s => paperScene(s),
+    info: () => '<h2>Impressão</h2><p>Imprime o PDF a 100%, em “Tamanho real”. Com margem abaixo de 5 mm, muitas impressoras cortam as pontas.</p>'
+  },
+
+  compor: {
+    name: 'Compor',
+    def: { fmt: 'c50', land: false, pw: 200, ph: 200, m: 30, cols: 6, rows: 8, g: 8, grid: true, bg: '#ffffff', sel: -1, bl: [{ t: 'tit', c: 0, r: 0, w: 5, h: 3, s: 'Noite de verão', fs: 200, col: '#17222b' }, { t: 'ell', c: 2, r: 3, w: 4, h: 3, col: '#e2a51b' }, { t: 'txt', c: 0, r: 6, w: 2, h: 2, s: 'Música ao ar livre\n18 de julho, 21h30', fs: 38, col: '#17222b' }] },
+    form(s) {
+      const b = s.bl[s.sel], p = `bl.${s.sel}.`, add = (t, x) => () => { const s = S.compor; s.bl.push({ t, c: 0, r: 0, w: Math.min(2, s.cols), h: Math.min(2, s.rows), col: '#0f76b5', ...x }); s.sel = s.bl.length - 1; };
+      return [
+        ['Acrescentar', Btn('Título', add('tit', { s: 'Título', fs: 120, col: INK, w: Math.min(4, s.cols) })), Btn('Texto', add('txt', { s: 'Escreve aqui.', fs: 32, col: INK })), Btn('Retângulo', add('ret')), Btn('Elipse', add('ell')), { y: 'file', l: 'Imagem' }],
+        ...(b ? [['Elemento escolhido', ...('s' in b ? [{ y: 'area', k: p + 's', l: 'Texto' }, N(p + 'fs', 'Corpo (pt)', 4, 1500, 1)] : []), ...(b.t !== 'img' ? [{ y: 'col', k: p + 'col', l: 'Cor' }] : []), Btn('Trazer para a frente', () => { const s = S.compor; s.bl.push(s.bl.splice(s.sel, 1)[0]); s.sel = s.bl.length - 1; }), Btn('Apagar', () => { const s = S.compor; s.bl.splice(s.sel, 1); s.sel = -1; })]] : []),
+        ['Grelha', N('cols', 'Colunas', 1, 24), N('rows', 'Linhas', 1, 24), N('m', 'Margem (mm)', 0, 300, .5), N('g', 'Goteira (mm)', 0, 100, .5), Chk('grid', 'Mostrar grelha')],
+        ['Página', ...page(s), { y: 'col', k: 'bg', l: 'Fundo' }, Hint('Arrasta para mover e usa o canto para redimensionar. Com o teclado: setas movem, Shift e setas redimensionam, Delete apaga. O ficheiro exportado sai sem grelha.')]
+      ];
+    },
+    geo(s) { const [W, H] = pageSize(s); return { W, H, x: tracks(W - 2 * s.m, s.cols, s.g, s.m), y: tracks(H - 2 * s.m, s.rows, s.g, s.m) }; },
+    box(s, b, q) { return { x: q.x.at[b.c], y: q.y.at[b.r], w: q.x.size * b.w + s.g * (b.w - 1), h: q.y.size * b.h + s.g * (b.h - 1) }; },
+    fix(s) { s.bl.forEach(b => { b.w = Math.max(1, Math.min(b.w, s.cols)); b.h = Math.max(1, Math.min(b.h, s.rows)); b.c = Math.max(0, Math.min(b.c, s.cols - b.w)); b.r = Math.max(0, Math.min(b.r, s.rows - b.h)); }); },
+    scene(s, ex) {
+      this.fix(s); const q = this.geo(s), it = [rc(0, 0, q.W, q.H, s.bg)], sc = { W: q.W, H: q.H, unit: 'mm', items: it }; this.over = false;
+      if (q.x.size <= 0 || q.y.size <= 0) { sc.err = 'As margens e goteiras não deixam espaço. Reduz uma delas.'; return sc; }
+      if (s.grid && !ex) q.y.at.forEach(y => q.x.at.forEach(x => it.push(rc(x, y, q.x.size, q.y.size, null, { s: '#8fc3e3' }))));
+      s.bl.forEach((b, id) => {
+        const z = this.box(s, b, q);
+        if (b.t === 'ret') it.push(rc(z.x, z.y, z.w, z.h, b.col, { id }));
+        else if (b.t === 'ell') it.push({ t: 'ell', x: z.x + z.w / 2, y: z.y + z.h / 2, rx: z.w / 2, ry: z.h / 2, f: b.col, id });
+        else if (b.t === 'img') { const c = cover(b, z.w / z.h); if (c) it.push({ t: 'img', ...z, ...c, id }); }
+        else {
+          const f = b.fs / PT, L = f * (b.t === 'tit' ? .95 : 1.3); if (!ex) it.push(rc(z.x, z.y, z.w, z.h, '#ffffff', { o: 0, id }));
+          const w = wrap(b.s, b.fs, z.w * PT, b.t === 'tit'); if (w.wide || f * .76 + (w.lines.length - 1) * L > z.h + .5) this.over = true;
+          w.lines.forEach((v, i) => it.push({ t: 'text', x: z.x, y: z.y + f * .72 + i * L, size: f, v, b: b.t === 'tit', f: b.col, id }));
+        }
+        if (id === s.sel && !ex) { it.push(rc(z.x, z.y, z.w, z.h, null, { s: RED, pw: 1.5 })); const h = q.W * .016; it.push(rc(z.x + z.w - h / 2, z.y + z.h - h / 2, h, h, RED, { id: 'h' })); }
+      });
+      return sc;
+    },
+    info() { return this.over ? '<p class="err">Há texto que não cabe na sua caixa. Reduz o corpo ou aumenta a caixa.</p>' : ''; },
+    bind(svg, s) {
+      svg.onpointerdown = e => {
+        const id = e.target.dataset && e.target.dataset.id;
+        if (id == null) { if (s.sel >= 0) { s.sel = -1; all(); } return; }
+        e.preventDefault(); const size = id === 'h'; if (!size) s.sel = +id;
+        const b = s.bl[s.sel], q = this.geo(s), p0 = point(svg, e), o = { ...b }, dx = q.x.size + s.g, dy = q.y.size + s.g; all();
+        const mv = ev => {
+          const p = point($('#view svg'), ev), i = Math.round((p.x - p0.x) / dx), j = Math.round((p.y - p0.y) / dy);
+          if (size) { b.w = Math.max(1, Math.min(s.cols - o.c, o.w + i)); b.h = Math.max(1, Math.min(s.rows - o.r, o.h + j)); }
+          else { b.c = Math.max(0, Math.min(s.cols - o.w, o.c + i)); b.r = Math.max(0, Math.min(s.rows - o.h, o.r + j)); }
+          draw();
+        };
+        const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+        addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      };
+    }
+  }
+};
+
+/* Lições */
+const mini = f => `<svg viewBox="0 0 100 130" aria-hidden="true"><rect width="100" height="130" fill="#eef3f6"/>${f}</svg>`;
+const R = (x, y, w, h, c = '#8fc3e3') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const LES = [
+  { t: 'As partes de uma grelha', p: ['As margens separam o conteúdo do limite da folha. As colunas dão larguras repetíveis, as goteiras impedem que se toquem e as linhas marcam alturas comuns. Onde uma coluna cruza uma linha nasce um módulo.', 'Muda uma medida de cada vez e repara no que se mexe com ela. Uma margem maior estreita todas as colunas; uma goteira maior também.'], task: 'Faz uma página com 3 colunas, 4 linhas e margem de topo de 30 mm ou mais.', tab: 'pagina', set: { ...T.pagina.def, cols: 6, rows: 2 }, ok: s => s.cols === 3 && s.rows === 4 && s.mt >= 30, d: mini(range(3, i => range(4, j => R(10 + i * 28, 24 + j * 25, 24, 21)).join('')).join('')) },
+  { t: 'Quantas colunas?', p: ['O número de colunas nasce do texto. Numa linha muito comprida pode ser mais difícil encontrar o início da seguinte. Uma linha muito curta parte as frases em pedaços.', 'Para leitura contínua, é costume apontar para 45 a 75 caracteres por linha. É um bom ponto de partida, não um limite provado. Em ecrã, alguns estudos mediram leitura mais rápida com 100 caracteres do que com 25; outro não encontrou diferenças entre 45, 76 e 132. As pessoas tendem a preferir linhas médias. Confirma sempre com o teu texto impresso.'], task: 'Esta página A4 tem uma só coluna, com linhas compridas. Ajusta-a para ter entre 45 e 75 caracteres por coluna.', tab: 'pagina', set: { ...T.pagina.def, cols: 1, g: 6, rows: 1, mi: 20, me: 20 }, ok: s => { const r = pageGrid(s); return !r.err && r.chars >= 45 && r.chars <= 75; }, f: 'dyson', d: mini(range(14, i => R(10, 16 + i * 7, 36, 2.5, '#55646f') + R(54, 16 + i * 7, i > 10 ? 0 : 36, 2.5, '#55646f')).join('')) },
+  { t: 'A linha de base manda na altura', p: ['Se o texto avança de 12 em 12 pontos, tudo o que está na página pode avançar assim. As imagens acabam onde uma linha acaba e as colunas vizinhas ficam a par.', 'Um módulo alinhado à linha de base mede um número inteiro de linhas de texto. O intervalo entre módulos também. O que sobra vai para a margem de fundo.'], task: 'Alinha os módulos à linha de base e escolhe uma entrelinha que dê módulos de 8 linhas de texto.', tab: 'pagina', set: { ...T.pagina.def, cols: 4, rows: 6, snap: false, close: false, lead: 12 }, ok: s => { const r = pageGrid(s); return !r.err && s.snap && r.rl === 8; }, d: mini(R(10, 20, 38, 42) + range(16, i => `<path d="M10 ${20 + i * 6}H90" stroke="#c8321f" stroke-width=".7"/>`).join('')) },
+  { t: 'Várias grelhas na mesma largura', p: ['Karl Gerstner sobrepôs várias divisões num campo de 58 unidades. Com goteira de 2, qualquer divisão de 1 a 6 colunas dá medidas inteiras.', 'O truque é somar uma goteira ao total. 58 mais 2 são 60, e 60 divide-se por todos os números de 1 a 6. Para outras colunas, procura um total que faça o mesmo.'], task: 'Precisas só de 2, 3 e 4 colunas, com goteira de 2. Escolhe essas divisões e usa o total de 34 unidades.', tab: 'gerstner', set: { ...T.gerstner.def }, ok: s => s.N === 34 && s.g === 2 && [...s.cols].sort().join() === '2,3,4', d: mini(R(10, 20, 38, 24) + R(52, 20, 38, 24) + range(3, i => R(10 + i * 28, 50, 24, 24, '#e39a92')).join('') + range(4, i => R(10 + i * 21, 80, 17, 24)).join('')) },
+  { t: 'Ler a grelha dos outros', p: ['Num cartaz que admiras, procura arestas que se repetem: o início de um título, o lado de uma fotografia, o fim de uma coluna. Quando várias coincidem na vertical, há provavelmente uma regra.', 'Quanto mais finas as colunas, mais fácil é qualquer coisa encaixar por acaso. Prefere a grelha mais simples que explica as marcas.'], task: 'No cartaz de exemplo, deteta ou marca as arestas verticais até a proposta à vista ser de 6 colunas.', tab: 'raiox', set: { ...T.raiox.def }, pre: () => sample(), ok: s => { const c = media.raiox && s.ax === 'x' && T.raiox.cands(s)[s.pick.x]; return !!c && c.n === 6; }, d: mini(R(10, 14, 52, 30, '#17222b') + R(38, 52, 52, 40, '#e2a51b') + '<path d="M10 0V130M38 0V130M62 0V130M90 0V130" stroke="#c8321f"/>') },
+  { t: 'Alinhar primeiro, quebrar depois', p: ['Uma quebra só se nota quando o resto cumpre a regra. Se três elementos começam na mesma aresta e o quarto sai dela, o olhar vai para o quarto.', 'Escolhe para quebrar aquilo que queres que se veja primeiro. Quebrar tudo é o mesmo que não ter grelha.'], task: 'Compõe com 4 ou mais elementos: pelo menos 3 a começar na mesma coluna e só 1 fora dela.', tab: 'compor', set: { ...T.compor.def }, ok: s => { const n = {}; s.bl.forEach(b => n[b.c] = (n[b.c] || 0) + 1); const m = Math.max(0, ...Object.values(n)); return s.bl.length >= 4 && m >= 3 && s.bl.length - m === 1; }, d: mini(R(10, 14, 60, 18, '#17222b') + R(10, 38, 34, 14) + R(10, 96, 34, 20) + R(48, 58, 46, 30, '#c8321f')) }
+];
+/* Textos das páginas */
+const DOC = {
+  gerstner: ['Combina várias divisões de colunas na mesma página, sempre com medidas inteiras.', ['Escolhe as divisões de que o conteúdo precisa. A lista “Totais que funcionam” mostra os campos em que todas fecham em unidades inteiras.', 'Se já tens o texto definido, calcula a unidade a partir da entrelinha. A grelha fica assim ligada à tipografia, como na revista para a qual Karl Gerstner a desenhou, nos anos 60.', 'No InDesign, cria uma camada de guias por divisão. Uma fotografia pode seguir os terços e o texto por baixo seguir as metades.'], 3],
+  raiox: ['Descobre que grelha pode estar por trás de um cartaz, de uma página ou de um ecrã.', ['Começa pelos limites do conteúdo e marca depois as arestas que se repetem. Textos alinhados à esquerda dão boas marcas no início e más no fim das linhas.', 'A deteção automática é um ponto de partida. Apaga as marcas que vêm de pormenores da imagem e deixa as da composição.', 'As propostas estão por ordem. Quando duas acertam nas mesmas marcas, fica à frente a que tem menos divisões.'], 4],
+  pagina: ['Parte do corpo e da entrelinha e chega às margens, aos títulos e aos valores a pôr no InDesign.', ['Define primeiro o corpo e a entrelinha. Com os módulos alinhados à linha de base, cada um mede um número inteiro de linhas de texto.', 'O espaço que sobra passa para a margem de fundo. O valor que escreves nessa margem é o mínimo; o final aparece nas medidas.'], 2],
+  web: ['Define colunas para telemóvel, tablet e computador e leva o CSS feito.', ['Cada largura começa a valer no número de píxeis que indicas e mantém-se até à seguinte. A mais pequena é a base.', 'Põe a classe “grelha” no elemento que contém o conteúdo. Dentro dela, usa grid-column para dizer quantas colunas cada bloco ocupa.'], 1],
+  prop: ['Compara formatos, descobre a proporção de uma medida e recorta imagens.', ['As molduras têm todas a mesma área, para comparares a forma sem que o tamanho engane.', 'Para adaptar uma imagem, escolhe recortar se as pontas forem dispensáveis. Se não forem, encaixa-a sobre um fundo.'], 0],
+  papel: ['Imprime papel quadriculado, pautado, de pontos ou isométrico com medidas certas.', ['O papel isométrico usa triângulos equiláteros, com um dos eixos na vertical. O passo é o lado do triângulo.', 'Para desenhar por cima, escolhe uma cor clara e um traço fino.'], 0],
+  compor: ['Experimenta uma composição sobre a grelha antes de a passares para o InDesign.', ['Os elementos encaixam sempre em colunas e linhas inteiras. Muda o número de colunas e vê o que acontece à composição.', 'Exporta em SVG para continuar no Illustrator. As letras são Helvetica; troca-as lá pela fonte do projeto.'], 5]
+};
+/* Recursos: fichas com fontes. O último campo de cada fonte diz o que foi lido. */
+const REVISTO = '31 de dezembro de 2026';
+const FONTES = {
+  dyson: ['How physical text layout affects reading from screen', 'Mary C. Dyson, Behaviour & Information Technology, 2004', 'https://gwern.net/doc/design/typography/2004-dyson.pdf', 'lidos o resumo, a secção sobre caracteres por linha e as conclusões'],
+  adobeGrid: ['Align text to baseline grids', 'Adobe, ajuda do InDesign', 'https://helpx.adobe.com/indesign/using/grids.html', 'lidos só excertos, através da pesquisa'],
+  adobeFrame: ['Create text and text frames', 'Adobe, ajuda do InDesign', 'https://helpx.adobe.com/africa/indesign/using/creating-text-text-frames.html', 'lidos só excertos, através da pesquisa'],
+  adobeGuides: ['Create ruler guides', 'Adobe, ajuda do InDesign', 'https://helpx.adobe.com/indesign/using/ruler-guides.html', 'lidos só excertos, através da pesquisa'],
+  mdnSub: ['Subgrid', 'MDN Web Docs, alterada a 7 de novembro de 2025', 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid', 'página lida'],
+  mdnCol: ['grid-template-columns', 'MDN Web Docs', 'https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns', 'página lida'],
+  lanes: ['CSS Grid Lanes', 'Can I use', 'https://caniuse.com/css-grid-lanes', 'tabela de suporte lida'],
+  webkit: ['Introducing CSS Grid Lanes', 'WebKit, 19 de dezembro de 2025', 'https://webkit.org/blog/17660/introducing-css-grid-lanes/', 'página lida'],
+  bsEol: ['Bootstrap 4.6: end of life', 'Bootstrap', 'https://getbootstrap.com/docs/4.6/end-of-life/', 'lidos só excertos, através da pesquisa'],
+  bsVer: ['Versions', 'Bootstrap', 'https://getbootstrap.com/docs/versions/', 'página lida'],
+  gs960: ['960 Grid System', '960.gs', 'https://960.gs/', 'página lida'],
+  figGuide: ['Create layout guides', 'Figma, centro de ajuda', 'https://help.figma.com/hc/en-us/articles/360040450513', 'página lida'],
+  figAuto: ['Use the grid auto layout flow', 'Figma, centro de ajuda', 'https://help.figma.com/hc/articles/31289469907863', 'página lida'],
+  lee: ['Visual and Auditory Aesthetic Preferences Across Cultures', 'Harin Lee e outros, arXiv, versão de maio de 2025', 'https://arxiv.org/pdf/2502.14439', 'lidos o resumo e a parte sobre formas'],
+  vico: ['Experimental approach to the study of beauty: The role of golden proportion', 'A. Félix Vico-Prieto e outros, Psicológica, 2016', 'https://www.uv.es/revispsi/articulos2.16/5Vico.pdf', 'lidos o resumo e a discussão'],
+  tercos: ['Evaluating the Rule of Thirds in Photographs and Paintings', 'Seyed Ali Amirshahi e outros, Art & Perception, 2014', 'https://uniklinikum-jena.de/anatomie1_media/Inhalte/AmirshahiARTP2014-font-1.pdf', 'lidos o resumo e a introdução'],
+  samara: ['Making and Breaking the Grid, Third Edition', 'Quarto / Rockport', 'https://www.quarto.com/books/9780760381939/making-and-breaking-the-grid-third-edition', 'página da editora lida'],
+  tondreau: ['Layout Essentials Revised and Updated', 'Quarto / Rockport', 'https://www.quarto.com/books/9781631596315/layout-essentials-revised-and-updated', 'página da editora lida'],
+  lupton: ['Thinking with Type, 3rd edition', 'Princeton Architectural Press', 'https://papress.com/products/thinking-with-type-3-edition', 'lidos só excertos, através da pesquisa'],
+  mbCinii: ['Grid systems in graphic design', 'CiNii, catálogo de bibliotecas do Japão', 'https://ci.nii.ac.jp/ncid/BB25923926?l=en', 'lidos só excertos, através da pesquisa'],
+  mbSlanted: ['Grid systems in graphic design', 'Slanted', 'https://www.slanted.de/?p=792761', 'lidos só excertos, através da pesquisa'],
+  bring: ['The Elements of Typographic Style', 'WorldCat', 'https://search.worldcat.org/title/The-elements-of-typographic-style/oclc/967670384', 'lidos só excertos, através da pesquisa'],
+  gerst: ['Karl Gerstner’s layout grid', 'ms-studio, junho de 2018', 'https://ms-studio.net/notes/karl-gerstners-layout-grid/', 'página lida']
+};
+/* v: [afirmação, veredicto, fontes] */
+const REC = [
+  { id: 'linha-de-base', t: 'Linha de base no InDesign', tool: 'pagina', lead: 'Como pôr duas colunas a par e mantê-las assim até ao fim do documento.',
+    b: ['<p>A linha de base é a linha onde as letras assentam. A grelha repete-a ao longo da página, com o intervalo da entrelinha do texto corrido.</p>',
+      '<h2>Preparar o documento</h2><ol><li>Abre InDesign > Preferences > Grids.</li><li>Em Increment Every, escreve a entrelinha do texto.</li><li>Em Relative To, escolhe Top Margin, para a grelha acompanhar a margem se ela mudar.</li><li>Ativa View > Grids &amp; Guides > Show Baseline Grid. Se não a vires, aproxima a vista: abaixo do valor de View Threshold a grelha fica escondida.</li></ol>',
+      '<h2>Acertar a primeira linha</h2><p>Em Object > Text Frame Options > Baseline Options, a opção Offset decide onde cai a primeira linha. Ascent, Cap Height e x Height dependem da altura das letras. Leading usa a entrelinha e Fixed usa a medida que escreveres. Para acertar caixas com a grelha, a Adobe indica Leading ou Fixed.</p>',
+      '<h2>Quando uma caixa precisa de outro ritmo</h2><p>Uma barra lateral com letra mais pequena pode ter a sua própria grelha. Em Baseline Options, ativa Use Custom Baseline Grid.</p>'],
+    v: [['O incremento deve ser igual à entrelinha do texto corrido.', 'Firme', ['adobeGrid']], ['Leading ou Fixed são as opções para acertar a caixa com a grelha.', 'Firme', ['adobeFrame']], ['Alinhar tudo à linha de base melhora a leitura.', 'Por confirmar', []]],
+    u: 'A Adobe recusou a leitura automática das páginas de ajuda. Esta ficha usa excertos devolvidos pela pesquisa e os passos não foram testados no programa.', s: ['adobeGrid', 'adobeFrame'] },
+  { id: 'grelha-modular', t: 'Grelha modular', tool: 'pagina', lead: 'Dividir a altura além da largura, sem perder o ritmo do texto.',
+    b: ['<p>Uma grelha modular cruza colunas com linhas horizontais. Cada campo é um módulo, e uma imagem pode ocupar um, dois ou mais, com o intervalo entre eles incluído. Serve bem a catálogos, programas e séries de cartazes, onde muitos elementos se repetem.</p>',
+      '<h2>Calcular módulos que respeitam o texto</h2><p>Conta as linhas de texto que cabem na página. Tira as que ficam nos intervalos e divide o resto pelo número de módulos. Se não der certo, arredonda para baixo e deixa a sobra na margem de fundo.</p><p>Exemplo: num A4 com margens de 15 mm e entrelinha de 13 pt cabem 58 linhas. Para 6 módulos com 1 linha de intervalo, sobram 53 para dividir por 6. Cada módulo fica com 8 linhas e a grelha usa 53 das 58.</p>',
+      '<h2>Passar para o InDesign</h2><p>Usa Layout > Create Guides, escreve as linhas, as colunas e o intervalo, e escolhe Fit Guides to: Margins. As guias ficam na camada que estiver selecionada.</p>'],
+    v: [['O cálculo dos módulos em linhas de texto.', 'Firme', [], 'aritmética, repetida na ferramenta'], ['Create Guides ajusta às margens ou à página.', 'Firme', ['adobeGuides']], ['O livro de Müller-Brockmann, de 1981, trata grelhas de 8 a 32 campos.', 'Provável', ['mbSlanted', 'mbCinii']], ['Uma grelha modular torna a página mais fácil de compreender.', 'Por confirmar', []]],
+    u: 'O livro de Müller-Brockmann não foi consultado. O número de campos vem da apresentação do livro, não do texto.', s: ['adobeGuides', 'mbSlanted', 'mbCinii'] },
+  { id: 'css-grid', t: 'CSS Grid e subgrid', tool: 'web', lead: 'O que substituiu o 960 Grid System e as grelhas do Bootstrap.',
+    b: ['<p>O 960 Grid System dividia uma página de 960 píxeis em 12, 16 ou 24 colunas. Resolvia um problema da época: o CSS não sabia fazer grelhas. Hoje sabe, e o CSS Grid está nos principais browsers desde outubro de 2017.</p>',
+      '<h2>O essencial</h2><p>A unidade fr reparte o espaço livre. A função minmax define um mínimo e um máximo. A propriedade gap cria as goteiras.</p><pre tabindex="0">.pagina {\n  display: grid;\n  grid-template-columns: repeat(12, minmax(0, 1fr));\n  column-gap: 24px;\n}\n.imagem { grid-column: span 8; }</pre>',
+      '<h2>Alinhar o que está dentro de um bloco</h2><p>Com subgrid, um bloco usa as colunas do bloco que o contém, em vez de criar as suas. A goteira também passa, a não ser que a mudes.</p><pre tabindex="0">.artigo {\n  grid-column: span 6;\n  display: grid;\n  grid-template-columns: subgrid;\n}</pre>',
+      '<h2>Mosaicos de alturas diferentes</h2><p>O valor grid-lanes, para mosaicos do tipo Pinterest, só vem ativo no Safari, desde a versão 26.4. Nos outros browsers continua desligado de origem. Se o usares, deixa uma grelha normal como alternativa.</p>',
+      '<h2>E o Bootstrap?</h2><p>Continua vivo na versão 5, com a 6 em testes. As versões 3 e 4, as dos tutoriais antigos, deixaram de receber correções, incluindo as de segurança. Não comeces nada nelas.</p>'],
+    v: [['CSS Grid funciona nos principais browsers desde outubro de 2017.', 'Firme', ['mdnCol']], ['Subgrid funciona nos principais browsers desde setembro de 2023.', 'Firme', ['mdnSub']], ['Bootstrap 3 terminou a 24 de julho de 2019 e o 4 a 1 de janeiro de 2023.', 'Firme', ['bsEol']], ['Grid Lanes só vem ativo no Safari.', 'Firme', ['lanes', 'webkit'], 'à data da revisão; muda depressa']],
+    u: 'O suporte dos browsers muda todos os meses. Confirma o Grid Lanes no Can I use antes de o usares.', s: ['mdnCol', 'mdnSub', 'lanes', 'webkit', 'bsEol', 'bsVer', 'gs960'] },
+  { id: 'figma', t: 'Grelhas no Figma', tool: 'web', lead: 'Duas funções com nomes parecidos e usos diferentes.',
+    b: ['<p>Desde maio de 2025, o que se chamava layout grid chama-se layout guide. A palavra grid passou a pertencer a outra função, dentro do auto layout. Muitos tutoriais ainda usam os nomes antigos.</p>',
+      '<h2>Layout guide: para alinhar</h2><p>São guias visuais sobre uma frame. Podem ser uma quadrícula uniforme, colunas ou linhas. Em Stretch, as colunas acompanham a largura da frame. Com Left, Center ou Right têm largura fixa.</p><p>É a opção certa para reproduzir as medidas da ferramenta Web. O botão “Copiar medidas Figma” dá o número de colunas, a margem e a goteira.</p>',
+      '<h2>Grid em auto layout: para construir</h2><p>Organiza os próprios elementos em células, por linhas e colunas. Um elemento pode ocupar várias células e redimensionar-se com a frame. É útil para galerias, painéis e cartões.</p>',
+      '<h2>Qual escolher</h2><p>Se queres ver onde alinhar, usa layout guides. Se queres que os elementos se arrumem sozinhos, usa grid em auto layout. Podes ter os dois na mesma frame.</p>'],
+    v: [['Layout grid passou a chamar-se layout guide em maio de 2025.', 'Firme', ['figGuide']], ['Grid em auto layout é uma função diferente e está em todos os planos.', 'Firme', ['figAuto', 'figGuide']], ['Usar as duas na mesma frame é uma boa forma de trabalhar.', 'Costume', []]],
+    u: 'As páginas do Figma não mostram a data da última revisão. Os passos não foram testados no programa.', s: ['figGuide', 'figAuto'] },
+  { id: 'proporcoes', t: 'Proporção áurea e regra dos terços', tool: 'prop', lead: 'O que os estudos mostram e o que ainda vale a pena usar.',
+    b: ['<p>As duas regras aparecem em muitos manuais como garantia de beleza. Os estudos consultados não apoiam essa garantia. Continuam a servir como ponto de partida, desde que não sejam o argumento.</p>',
+      '<h2>Proporção áurea</h2><p>Um estudo de 2025 recolheu preferências de 4835 pessoas em dez países, sobre formas, cores e sons. Nas formas, não encontrou um pico na proporção áurea em nenhum dos países. Encontrou uma preferência por formas simétricas.</p><p>Outro, de 2016, mostrou a estudantes sem formação em arte versões de quadros de Mondrian. Preferiram a proporção áurea à de 1/6, mas não à de 1/2. A vantagem existe em certas comparações e desaparece noutras.</p>',
+      '<h2>Regra dos terços</h2><p>Um estudo de 2014 comparou fotografias e pinturas com avaliações de 30 pessoas. A nota estética tinha pouca relação com o cumprimento da regra. As imagens mais apreciadas seguiam-na quase tão pouco como as que não a seguiam de todo. Os autores concluem que o seu papel é pequeno, se existir.</p>',
+      '<h2>O que fica</h2><p>Escolhe a proporção pelo conteúdo, pelo formato do papel e pela série a que a peça pertence. A proporção raiz de 2, dos formatos A, tem uma vantagem que se demonstra: uma folha dobrada ao meio mantém a mesma forma.</p>'],
+    v: [['Existe uma preferência universal pela proporção áurea.', 'Caiu', ['lee', 'vico']], ['A regra dos terços tem, quando muito, um papel pequeno na qualidade de uma imagem.', 'Provável', ['tercos'], 'um só estudo lido'], ['Uma folha de raiz de 2 mantém a proporção ao ser dobrada ao meio.', 'Firme', [], 'demonstra-se com aritmética'], ['Terços e proporção áurea ajudam a começar uma composição.', 'Costume', []]],
+    u: 'O estudo de 2025 está no arXiv e indica apresentação na conferência CogSci 2025. Os 4835 participantes são o total das várias experiências, não só das formas. Há mais estudos, incluindo alguns favoráveis à proporção áurea, que não foram consultados.', s: ['lee', 'vico', 'tercos'] },
+  { id: 'livros', t: 'Livros sobre grelhas, com as edições atuais', tool: 'gerstner', lead: 'Seis títulos e a edição que convém procurar.',
+    b: ['<ul class="books"><li><b>Grid Systems in Graphic Design</b>, Josef Müller-Brockmann. Niggli, 1981, em alemão e inglês. Tem várias reimpressões; um catálogo regista uma 12.ª edição, de 2017. É a referência clássica da grelha modular.</li><li><b>Designing Programmes</b>, Karl Gerstner. Apresenta a grelha de 58 unidades desenhada para a revista Capital em 1962 e 1963.</li><li><b>Making and Breaking the Grid</b>, Timothy Samara. 3.ª edição, Rockport, junho de 2023, 256 páginas. A primeira parte constrói a grelha e a segunda desfá-la.</li><li><b>Thinking with Type</b>, Ellen Lupton. 3.ª edição, Princeton Architectural Press, março de 2024, 256 páginas. Trata de tipografia, com uma parte sobre grelhas.</li><li><b>Layout Essentials: 100 Design Principles for Using Grids</b>, Beth Tondreau. Edição revista, Rockport, janeiro de 2019, 208 páginas.</li><li><b>The Elements of Typographic Style</b>, Robert Bringhurst. 4.ª edição, versão 4.2, Hartley &amp; Marks, 2016.</li></ul>',
+      '<h2>Por onde começar</h2><p>Para trabalho impresso, uma boa ordem é Samara e depois Müller-Brockmann. Para a relação entre letra e página, Lupton. É uma sugestão feita a partir das apresentações dos livros, não de uma leitura completa.</p>'],
+    v: [['Samara, 3.ª edição, 2023.', 'Firme', ['samara']], ['Tondreau, edição revista, 2019.', 'Firme', ['tondreau']], ['Lupton, 3.ª edição, 2024.', 'Firme', ['lupton'], 'algumas livrarias indicam a Chronicle Books como editora'], ['Müller-Brockmann: há edições até 2017, pelo menos.', 'Provável', ['mbCinii']], ['Bringhurst: a versão 4.2 é a mais recente.', 'Provável', ['bring']], ['Gerstner fez a grelha da Capital em 1962 e 1963.', 'Provável', ['gerst']]],
+    u: 'Falta ver se há traduções portuguesas e se os livros estão disponíveis em Portugal. Confirma a edição na ficha técnica antes de a citares.', s: ['samara', 'tondreau', 'lupton', 'mbCinii', 'bring', 'gerst'] }
+];
+const ext = k => { const f = FONTES[k]; return `<a href="${f[2]}" target="_blank" rel="noopener noreferrer">${esc(f[0])}</a>`; };
+const fonte = k => `<li>${ext(k)}<br><span>${esc(FONTES[k][1])}. ${FONTES[k][3][0].toUpperCase() + FONTES[k][3].slice(1)}.</span></li>`;
+const recList = () => `<ul class="list">${REC.map(r => `<li><a href="#/recursos/${r.id}"><b>${r.t}</b><span>${r.lead}</span></a></li>`).join('')}</ul>`;
+const NAMES = Object.keys(DOC);
+const pic = k => { if (k === 'raiox') return LES[4].d; const d = clone(T[k].def); return toSVG(T[k].scene(d), true).replace('<svg ', '<svg aria-hidden="true" '); };
+const toolList = () => `<ul class="tools">${NAMES.map(k => `<li><a href="#/ferramentas/${k}"><div class="pic">${pic(k)}</div><b>${T[k].name}</b><span>${DOC[k][0]}</span></a></li>`).join('')}</ul>`;
+const isDone = i => S.licoes.done.includes(i);
+const lessonList = () => `<ol class="list">${LES.map((l, i) => `<li><a href="#/licoes/${i + 1}"><b>${i + 1}. ${l.t}</b><span>${isDone(i) ? '<span class="done">Resolvida</span>' : 'Exercício em ' + T[l.tab].name}</span></a></li>`).join('')}</ol>`;
+/* Página inicial: a mesma composição assente em grelhas diferentes */
+let demoN = 6;
+const DEMO = { 2: [[0, 2], [1, 1], [0, 1]], 3: [[0, 3], [1, 2], [0, 1]], 4: [[0, 3], [1, 3], [0, 1]], 6: [[0, 5], [2, 4], [0, 2]] };
+function demoSVG() {
+  const t = tracks(320, demoN, 10, 20), b = (i, y, h, c) => { const [a, n] = DEMO[demoN][i]; return `<rect x="${t.at[a]}" y="${y}" width="${t.size * n + 10 * (n - 1)}" height="${h}" fill="${c}"/>`; };
+  return `<svg viewBox="0 0 360 420" role="img" aria-label="Três blocos assentes numa grelha de ${demoN} colunas"><rect width="360" height="420" fill="#fff"/>${t.at.map(x => `<rect x="${x}" y="0" width="${t.size}" height="420" fill="#e1eff8"/>`).join('')}${b(0, 30, 92, '#17222b')}${b(1, 142, 168, '#e2a51b')}${b(2, 330, 60, '#0f76b5')}</svg>`;
+}
+const demo = () => `${demoSVG()}<div class="chips" role="group" aria-label="Número de colunas">Colunas ${[2, 3, 4, 6].map(n => `<button data-demo="${n}" aria-pressed="${n === demoN}">${n}</button>`).join('')}</div>`;
+const PAGES = {
+  home: () => `<section class="wrap hero"><div><h1>Grelhas para papel e ecrã</h1><p class="lead">Calcula, desenha e testa grelhas para livros, cartazes e sites. Leva as medidas para o InDesign, o Figma ou o código.</p><a class="b p" style="text-decoration:none;display:inline-block;padding:12px 18px" href="#/ferramentas/pagina">Montar uma página</a></div><div class="demo" id="demo">${demo()}</div></section>
+    <section class="wrap band"><h2 class="s">Ferramentas</h2>${toolList()}</section>
+    <section class="wrap band"><h2 class="s">Lições</h2><p class="lead">Seis textos curtos, cada um com um exercício que se corrige sozinho.</p>${lessonList()}</section>
+    <section class="wrap band"><h2 class="s">Recursos</h2><p class="lead">Seis temas revistos, com fontes e o grau de certeza de cada afirmação.</p>${recList()}</section>`,
+  ferramentas: () => `<section class="wrap thead"><h1>Ferramentas</h1><p class="lead">Sete ferramentas para construir, medir e analisar grelhas.</p></section><section class="wrap" style="padding-bottom:70px">${toolList()}</section>`,
+  licoes: () => `<section class="wrap thead"><h1>Lições</h1><p class="lead">Começa pela primeira se as grelhas forem novas para ti. Cada exercício abre na ferramenta certa e avisa quando está resolvido.</p></section><section class="wrap" style="padding-bottom:70px">${lessonList()}</section>`,
+  recursos: () => `<section class="wrap thead"><h1>Recursos</h1><p class="lead">Temas clássicos revistos à luz do que se sabe hoje. Cada ficha separa o que está provado do que é costume.</p></section><section class="wrap" style="padding-bottom:70px">${recList()}
+    <dl class="key"><dt>Firme</dt><dd>Confirmado numa fonte oficial ou por cálculo.</dd><dt>Provável</dt><dd>Há fonte, mas é indireta ou única.</dd><dt>Costume</dt><dd>Usa-se e funciona, sem prova.</dd><dt>Caiu</dt><dd>As fontes lidas contrariam a ideia.</dd><dt>Por confirmar</dt><dd>Sem fonte encontrada.</dd></dl></section>`,
+  recurso(r) {
+    return `<article class="wrap res"><a class="back" href="#/recursos">Todos os recursos</a><h1>${r.t}</h1><p class="lead">${r.lead}</p><p class="rev">Revisto a ${REVISTO}</p>${r.b.join('')}
+      <p><a class="b p" style="text-decoration:none;display:inline-block" href="#/ferramentas/${r.tool}">Experimentar em ${T[r.tool].name}</a></p>
+      <h2>O que está confirmado</h2><table class="ver"><tr><th>Afirmação</th><th>Veredicto</th></tr>${r.v.map(([c, v, f, n]) => `<tr><td>${c}<small>${[...f.map(ext), n || ''].filter(Boolean).join(' · ') || 'sem fonte encontrada'}</small></td><td><b class="v-${v.split(' ')[0].normalize('NFD').replace(/[^A-Za-z]/g, '')}">${v}</b></td></tr>`).join('')}</table>
+      <h2>O que falta confirmar</h2><p>${r.u}</p><h2>Fontes</h2><ul class="src">${r.s.map(fonte).join('')}</ul><p class="rev">As ligações precisam de internet.</p></article>`;
+  },
+  guardadas() {
+    const l = NAMES.flatMap(k => Object.keys(saved[k] || {}).map(n => [k, n]));
+    return `<section class="wrap thead"><h1>Guardadas</h1><p class="lead">${l.length ? 'As grelhas que guardaste neste browser.' : 'Ainda não guardaste nenhuma grelha. Em cada ferramenta, usa “As minhas grelhas” no fim das definições.'}</p></section><section class="wrap" style="padding-bottom:70px">${l.length ? `<ul class="list">${l.map(([k, n], i) => `<li><a href="#/ferramentas/${k}" data-open="${i}"><b>${esc(n)}</b><span>${T[k].name}</span></a><button class="b" data-del="${i}" aria-label="Apagar ${esc(n)}">Apagar</button></li>`).join('')}</ul>` : '<a class="b p" style="text-decoration:none" href="#/ferramentas">Ver ferramentas</a>'}</section>`;
+  },
+  licao(i) {
+    const l = LES[i], a = LES[i - 1], z = LES[i + 1];
+    return `<article class="wrap lesson"><div><a class="back" href="#/licoes">Todas as lições</a><h1>${l.t}</h1>${l.p.map(p => `<p>${p}</p>`).join('')}<p class="task"><strong>Exercício.</strong> ${l.task}</p><button class="b p" data-les="${i}">${isDone(i) ? 'Repetir exercício' : 'Abrir exercício'}</button>${isDone(i) ? '<span class="done">Resolvida</span>' : ''}<p style="font-size:14px;color:var(--mid)">O exercício substitui as definições atuais em ${T[l.tab].name}. Guarda-as antes, se as quiseres manter.</p></div><div>${l.d}</div></article>
+      ${l.f ? `<section class="wrap res" style="padding-top:0"><h2 style="margin-top:0">Fonte</h2><ul class="src">${fonte(l.f)}</ul></section>` : ''}<nav class="wrap pn" aria-label="Lições vizinhas"><span>${a ? `Anterior: <a href="#/licoes/${i}">${a.t}</a>` : ''}</span><span>${z ? `Seguinte: <a href="#/licoes/${i + 2}">${z.t}</a>` : ''}</span></nav>`;
+  }
+};
+
+/* Estado */
+const KEY = 'grelhas-offline', clone = o => JSON.parse(JSON.stringify(o));
+let S = {}, saved = {}, tab = 'gerstner';
+try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); S = d.S || {}; saved = d.saved || {}; if (T[d.tab]) tab = d.tab; } catch (e) {}
+S.licoes = { done: [], cur: -1, ...(S.licoes || {}) };
+for (const k in T) S[k] = { ...clone(T[k].def), ...(S[k] || {}) };
+Object.assign(S.raiox, { mx: [], my: [], pick: { x: 0, y: 0 } });
+S.compor.bl = S.compor.bl.filter(b => b.t !== 'img');
+let stT;
+function persist() { clearTimeout(stT); stT = setTimeout(() => { try { const d = clone(S); d.compor.bl = d.compor.bl.filter(b => b.t !== 'img'); localStorage.setItem(KEY, JSON.stringify({ S: d, saved, tab })); } catch (e) {} }, 250); }
+const get = k => k.split('.').reduce((o, p) => o[p], S[tab]);
+function set(k, v) { const p = k.split('.'), l = p.pop(); p.reduce((o, q) => o[q], S[tab])[l] = v; const t = T[tab]; if (t.onset) t.onset(S[tab], k); }
+
+/* Formulário */
+let handlers = [], formShape = '';
+function field(c) {
+  const v = c.k != null && c.y !== 'btn' ? get(c.k) : null, w = c.w ? ' w' : '', id = c.k ? `data-k="${c.k}"` : '';
+  switch (c.y) {
+    case 'num': return `<label class="f${w}">${c.l}<input type="number" inputmode="decimal" ${id} min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"></label>`;
+    case 'txt': return `<label class="f${w}">${c.l}<input type="text" ${id} value="${esc(v)}"></label>`;
+    case 'area': return `<label class="f w">${c.l}<textarea ${id}>${esc(v)}</textarea></label>`;
+    case 'col': return `<label class="f">${c.l}<input type="color" ${id} value="${v}"></label>`;
+    case 'rng': return `<label class="f w">${c.l}<input type="range" min="0" max="100" ${id} value="${v}"></label>`;
+    case 'sel': return `<label class="f${w}">${c.l}<select ${id}>${c.o.map(([a, b]) => `<option value="${a}"${String(a) === String(v) ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
+    case 'chk': return `<label class="k w"><input type="checkbox" ${id}${v ? ' checked' : ''}>${c.l}</label>`;
+    case 'chips': return `<div class="f w" role="group" aria-label="${c.l}">${c.l}<div class="chips">${c.o.map(o => `<button type="button" data-chip="${c.k}" data-v="${o}" aria-pressed="${v.includes(o)}">${o}</button>`).join('')}</div></div>`;
+    case 'btn': handlers.push(c.fn); return `<button type="button" class="b" data-fn="${handlers.length - 1}">${c.l}</button>`;
+    case 'file': return `<button type="button" class="b" data-file>${c.l}</button>`;
+    case 'hint': return `<p class="h">${c.v}</p>`;
+  }
+}
+function form() {
+  handlers = []; const a = document.activeElement, d = a && a.dataset ? a.dataset : {}, sv = saved[tab] || {};
+  const q = d.k ? `[data-k="${d.k}"]` : d.chip ? `[data-chip="${d.chip}"][data-v="${d.v}"]` : d.fn ? `[data-fn="${d.fn}"]` : null;
+  let h = T[tab].form(S[tab]).map(([l, ...c]) => `<fieldset><legend>${esc(l)}</legend>${c.map(field).join('')}</fieldset>`).join('');
+  if (tab !== 'raiox') h += `<fieldset><legend>As minhas grelhas</legend>${Object.keys(sv).length ? `<label class="f w">Guardadas<select id="sv"><option value="">Escolher…</option>${Object.keys(sv).map(k => `<option>${esc(k)}</option>`).join('')}</select></label><button class="b" id="svo">Abrir</button><button class="b" id="svd">Apagar</button>` : ''}<label class="f w">Nome<input type="text" id="svn" maxlength="60"></label><button class="b" id="svs">Guardar</button><button class="b" id="rst">Repor valores</button></fieldset>`;
+  const shape = tab + h.replace(/ checked| selected|aria-pressed="\w+"| value="[^"]*"/g, '');
+  if (shape === formShape) {
+    document.querySelectorAll('#form [data-k]').forEach(e => { const v = get(e.dataset.k); if (e.type === 'checkbox') e.checked = v; else if (e !== a) e.value = v; });
+    document.querySelectorAll('#form [data-chip]').forEach(e => e.setAttribute('aria-pressed', get(e.dataset.chip).includes(isNaN(e.dataset.v) ? e.dataset.v : +e.dataset.v)));
+    return;
+  }
+  formShape = shape; $('#form').innerHTML = h;
+  if (q) { const e = $('#form ' + q); if (e) e.focus(); }
+}
+function outBar() {
+  const t = T[tab], s = S[tab], ex = (!t.noexport || !t.noexport(s)) && (!t.exportable || t.exportable(s));
+  $('#out').innerHTML = (ex ? '<button class="b p" data-out="pdf">PDF</button><button class="b" data-out="svg">SVG</button><button class="b" data-out="png">PNG</button>' : '') + (t.copy && (!t.exportable || ex) ? `<button class="b" data-out="copy">${t.copyLabel || 'Copiar para InDesign'}</button>` : '') + (t.extra || []).map((e, i) => !e[2] || e[2](s) ? `<button class="b" data-x="${i}">${e[0]}</button>` : '').join('');
+}
+function draw() {
+  const t = T[tab], s = S[tab], v = $('#view'), sc = t.scene(s); v.style.touchAction = tab === 'compor' ? 'none' : '';
+  if (sc.err) v.innerHTML = `<p class="err" style="max-width:36ch;text-align:center;font-size:17px" role="alert">${sc.err}</p>`;
+  else if (sc.empty) v.innerHTML = `<p style="max-width:40ch;text-align:center;font-size:17px;line-height:1.6">${sc.empty}</p>`;
+  else { v.innerHTML = toSVG(sc, true); const g = v.firstElementChild; g.setAttribute('role', 'img'); g.setAttribute('aria-label', 'Pré-visualização: ' + t.name); if (t.bind) t.bind(g, s); }
+  $('#info').innerHTML = t.info(s) || ''; outBar(); exercise(); persist(); const gd = $('#guide'); if (gd) gd.innerHTML = t.guide ? t.guide(s) : '';
+}
+function exercise() {
+  const L = S.licoes, l = LES[L.cur], e = $('#ex');
+  e.hidden = !l || l.tab !== tab; if (e.hidden) return;
+  const ok = l.ok(S[tab]); if (ok && !L.done.includes(L.cur)) L.done.push(L.cur);
+  e.className = ok ? 'ok' : '';
+  const h = `<span><strong>${ok ? 'Resolvido.' : 'Exercício.'}</strong> ${l.task}</span><button class="b" id="exb">${ok ? 'Voltar à lição' : 'Sair'}</button>`;
+  if (e.innerHTML !== h) e.innerHTML = h;
+}
+function all() { form(); draw(); }
+/* Endereços: #/ferramentas/gerstner, #/licoes/2 ... */
+let here = null;
+function route() {
+  const [a = '', b = ''] = location.hash.replace(/^#\/?/, '').split('/'), tool = a === 'ferramentas' && T[b], i = a === 'licoes' ? +b - 1 : -1;
+  $('#tool').hidden = !tool; $('#page').hidden = !!tool; let title;
+  if (tool) {
+    tab = b; title = tool.name; const [lead, txt, l] = DOC[b];
+    $('#thead').innerHTML = `<a class="back" href="#/ferramentas">Todas as ferramentas</a><h1>${tool.name}</h1><p class="lead">${lead}</p>`;
+    $('#about').innerHTML = `<div id="guide"></div><h2 class="s">Como usar</h2>${txt.map(p => `<p>${p}</p>`).join('')}<p>Lição relacionada: <a href="#/licoes/${l + 1}">${LES[l].t}</a></p>`;
+    all(); $('#ctl').scrollTop = 0;
+  } else if (LES[i]) { title = LES[i].t; $('#page').innerHTML = PAGES.licao(i); }
+  else if (a === 'recursos' && REC.some(r => r.id === b)) { const r = REC.find(r => r.id === b); title = r.t; $('#page').innerHTML = PAGES.recurso(r); }
+  else { const k = ['ferramentas', 'licoes', 'recursos', 'guardadas'].includes(a) ? a : 'home'; title = { ferramentas: 'Ferramentas', licoes: 'Lições', recursos: 'Recursos', guardadas: 'Guardadas' }[k]; $('#page').innerHTML = PAGES[k](); }
+  document.title = title ? title + ' | Grelhas' : 'Grelhas';
+  document.querySelectorAll('header nav a').forEach(x => x.getAttribute('href') === '#/' + a ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  if (here !== location.hash) { const ex = tool && !$('#ex').hidden; scrollTo({ top: ex ? $('#bench').offsetTop - $('header').offsetHeight - 8 : 0, behavior: 'instant' }); }
+  here = location.hash;
+}
+const go = h => { if (location.hash === h) route(); else location.hash = h; };
+const active = () => !$('#tool').hidden;
+
+/* Imagens */
+const point = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+function useImage(el, fw, fh) {
+  if (tab === 'compor') {
+    const s = S.compor, k = Math.min(1, 3000 / Math.max(fw, fh)), c = document.createElement('canvas'); c.width = fw * k; c.height = fh * k; c.getContext('2d').drawImage(el, 0, 0, c.width, c.height);
+    const id = 'i' + Date.now(); media[id] = c; s.bl.push({ t: 'img', id, c: 0, r: 0, w: Math.min(3, s.cols), h: Math.min(3, s.rows) }); s.sel = s.bl.length - 1;
+  } else if (tab === 'prop') { S.prop.mode = 'img'; S.prop.rw = Math.min(8000, Math.max(16, fw)); media.prop = { el, fw, fh }; }
+  else if (tab === 'raiox') {
+    const k = Math.min(1, 1200 / Math.max(fw, fh)), c = document.createElement('canvas'), w = c.width = Math.max(2, Math.round(fw * k)), h = c.height = Math.max(2, Math.round(fh * k)), x = c.getContext('2d', { willReadFrequently: true });
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(el, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, l = new Float32Array(w * h);
+    for (let i = 0; i < l.length; i++) l[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2];
+    media.raiox = { w, h, l, src: c.toDataURL('image/jpeg', .9) }; Object.assign(S.raiox, { mx: [], my: [], pick: { x: 0, y: 0 } });
+  } else return;
+  all();
+}
+function openFile(f) {
+  if (!f || !f.type.startsWith('image/')) return toast('Escolhe um ficheiro de imagem.');
+  const u = URL.createObjectURL(f), i = new Image(); i.onload = () => useImage(i, i.naturalWidth, i.naturalHeight); i.onerror = () => toast('Não consegui abrir esta imagem. Experimenta JPEG ou PNG.'); i.src = u;
+}
+/* Quantos píxeis mudam de tom em cada posição */
+function profile(ax) {
+  const m = media.raiox, key = 'p' + ax; if (m[key]) return m[key];
+  const v = ax === 'x', n = v ? m.w : m.h, o = v ? m.h : m.w, p = new Float32Array(n);
+  for (let i = 1; i < n; i++) for (let j = 0; j < o; j++) { const a = v ? j * m.w + i : i * m.w + j; if (Math.abs(m.l[a] - m.l[a - (v ? 1 : m.w)]) > 28) p[i]++; }
+  return m[key] = p;
+}
+function detect(ax) {
+  const p = profile(ax), n = p.length, gap = Math.max(3, n * .008), o = ax === 'x' ? media.raiox.h : media.raiox.w, max = Math.max(...p), c = [];
+  for (let i = 1; i < n; i++) if (p[i] >= Math.max(o * .04, max * .2)) c.push([p[i], i]);
+  c.sort((a, b) => b[0] - a[0]); const out = [];
+  for (const [, i] of c) if (out.length < 14 && out.every(q => Math.abs(q - i) > gap)) out.push(i);
+  if (!out.length) toast('Não encontrei arestas claras. Marca-as à mão.');
+  return out.sort((a, b) => a - b);
+}
+/* Cartaz de exemplo em 6 colunas */
+function sample() {
+  const c = document.createElement('canvas'); c.width = 840; c.height = 1188; const x = c.getContext('2d'), t = tracks(720, 6, 24, 60), b = (i, n, y, h, f) => { x.fillStyle = f; x.fillRect(Math.round(t.at[i]), y, Math.round(t.size * n + 24 * (n - 1)), h); };
+  x.fillStyle = '#f3efe4'; x.fillRect(0, 0, 840, 1188);
+  b(0, 4, 70, 190, '#17222b'); b(2, 4, 300, 420, '#e2a51b'); b(0, 1, 300, 200, '#c8321f'); b(0, 2, 760, 330, '#0f76b5'); b(3, 2, 760, 150, '#17222b'); b(5, 1, 940, 150, '#c8321f');
+  tab = 'raiox'; useImage(c, 840, 1188);
+}
+function cover(b, ratio) {
+  const m = media[b.id]; if (!m) return null; const key = ratio.toFixed(4); if (b.id + key === m.ck) return m.cv;
+  let w = m.width, h = m.height; if (w / h > ratio) w = h * ratio; else h = w / ratio; w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h; x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(m, (w - m.width) / 2, (h - m.height) / 2);
+  m.ck = b.id + key; return m.cv = { src: c.toDataURL('image/jpeg', .92), iw: w, ih: h };
+}
+const mctx = document.createElement('canvas').getContext('2d');
+function wrap(s, fs, w, bold) {
+  mctx.font = `${bold ? 700 : 400} 100px Helvetica, Arial, sans-serif`; const M = t => mctx.measureText(t).width * fs / 100, lines = []; let wide = false;
+  s.split('\n').forEach(p => { let l = ''; p.split(' ').forEach(q => { const t = l ? l + ' ' + q : q; if (l && M(t) > w) { lines.push(l); l = q; } else l = t; if (M(q) > w + .5) wide = true; }); lines.push(l); });
+  return { lines, wide };
+}
+
+/* Saída */
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
+function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); toast('Guardado: ' + name); }
+function copy(t) {
+  if (!t) return toast('Corrige primeiro a grelha.');
+  const old = () => { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); toast(ok ? 'Copiado.' : 'Não foi possível copiar.'); };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(() => toast('Copiado.'), old) : old();
+}
+function output(k) {
+  const t = T[tab], s = S[tab]; if (k === 'copy') return copy(t.copy(s));
+  const sc = t.scene(s, true), name = 'grelha-' + tab; if (sc.err || sc.empty) return toast('Corrige primeiro a grelha.');
+  if (k === 'svg') return save(new Blob([toSVG(sc)], { type: 'image/svg+xml' }), name + '.svg');
+  if (k === 'pdf') { const p = toPDF(sc), b = new Uint8Array(p.length); for (let i = 0; i < p.length; i++) b[i] = p.charCodeAt(i); return save(new Blob([b], { type: 'application/pdf' }), name + '.pdf'); }
+  /* PNG a 300 ppp, até 8000 px no lado maior */
+  let q = sc.unit === 'mm' ? 300 / 25.4 : 1; const lim = 8000 / Math.max(sc.W, sc.H), cut = q > lim; q = Math.min(q, lim);
+  toast('A criar o PNG…');
+  const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(sc.W * q); c.height = Math.round(sc.H * q); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); c.toBlob(b => { if (!b) return toast('A imagem é grande de mais. Usa PDF ou SVG.'); save(b, name + '.png'); if (cut) toast(`PNG reduzido para ${Math.round(q * 25.4)} ppp. Para mais, usa PDF ou SVG.`); }); };
+  i.onerror = () => toast('Não consegui criar o PNG. Usa PDF ou SVG.');
+  i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(toSVG(sc));
+}
+
+/* Eventos */
+$('#form').addEventListener('input', e => {
+  const i = e.target, k = i.dataset.k; if (!k || i.type === 'checkbox' || i.tagName === 'SELECT') return;
+  if (i.type === 'number') { const v = parseFloat(i.value); if (isNaN(v) || v < +i.min || v > +i.max) return; set(k, i.step === '1' ? Math.round(v) : v); }
+  else set(k, i.type === 'range' ? +i.value : i.value);
+  draw();
+});
+$('#form').addEventListener('change', e => {
+  const i = e.target, k = i.dataset.k; if (!k) return;
+  if (i.type === 'checkbox') set(k, i.checked);
+  else if (i.tagName === 'SELECT') set(k, i.value !== '' && !isNaN(i.value) ? +i.value : i.value);
+  else if (i.type === 'number') { const v = parseFloat(i.value); if (!isNaN(v)) { const c = Math.max(+i.min, Math.min(+i.max, i.step === '1' ? Math.round(v) : v)); if (c !== v) toast(`Valor ajustado para ${nf(c)}.`); set(k, c); } i.value = get(k); draw(); return; }
+  else return;
+  form(); draw();
+});
+$('#ctl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, s = S[tab];
+  if (d.chip) { const l = s[d.chip], v = isNaN(d.v) ? d.v : +d.v, i = l.indexOf(v); if (i >= 0) { if (l.length === 1) return toast('Tem de ficar pelo menos uma.'); l.splice(i, 1); } else { l.push(v); if (typeof v === 'number') l.sort((a, b) => a - b); } if (tab === 'gerstner' && !s.cols.includes(s.hi)) s.hi = 0; form(); draw(); }
+  else if (d.fn) { handlers[+d.fn](); all(); }
+  else if ('file' in d) $('#file').click();
+  else if (d.set) { d.set.split(';').forEach(p => { const [k, v] = p.split(':'); set(k, +v); }); form(); draw(); }
+  else if (b.id === 'rst') { S[tab] = clone(T[tab].def); all(); }
+  else if (b.id === 'svs') { const n = $('#svn').value.trim(); if (!n) { $('#svn').focus(); return toast('Dá um nome à grelha.'); } const c = clone(s); if (c.bl) c.bl = c.bl.filter(x => x.t !== 'img'); (saved[tab] = saved[tab] || {})[n] = c; form(); persist(); toast(c.bl && c.bl.length < s.bl.length ? 'Guardado, sem as imagens.' : 'Guardado.'); }
+  else if (b.id === 'svo' || b.id === 'svd') { const n = $('#sv').value; if (!n) return toast('Escolhe uma grelha guardada.'); if (b.id === 'svo') S[tab] = clone(saved[tab][n]); else delete saved[tab][n]; all(); }
+});
+$('#out').onclick = e => { const d = (e.target.closest('button') || {}).dataset; if (!d) return; if (d.out) output(d.out); else if (d.x) { const r = T[tab].extra[+d.x][1](S[tab]); if (typeof r === 'string') copy(r); } };
+$('#page').addEventListener('click', e => {
+  const b = e.target.closest('[data-les],[data-demo],[data-open],[data-del]'); if (!b) return; const d = b.dataset;
+  if (d.demo) { demoN = +d.demo; $('#demo').innerHTML = demo(); $(`[data-demo="${demoN}"]`).focus(); }
+  else if (d.les) { const i = +d.les, l = LES[i]; S.licoes.cur = i; S.licoes.done = S.licoes.done.filter(x => x !== i); S[l.tab] = clone(l.set); if (l.pre) l.pre(); go('#/ferramentas/' + l.tab); }
+  else { const [k, n] = NAMES.flatMap(k => Object.keys(saved[k] || {}).map(n => [k, n]))[+(d.open || d.del)]; if (d.open) S[k] = clone(saved[k][n]); else { delete saved[k][n]; persist(); route(); } }
+});
+$('#ex').onclick = e => { if (e.target.id === 'exb') { const i = S.licoes.cur; S.licoes.cur = -1; persist(); go('#/licoes/' + (i + 1)); } };
+$('#file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; };
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); if (active() && ['raiox', 'prop', 'compor'].includes(tab) && e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); });
+addEventListener('paste', e => { const f = [...e.clipboardData.files][0]; if (f && active() && ['raiox', 'prop', 'compor'].includes(tab)) openFile(f); });
+addEventListener('keydown', e => {
+  if (!active() || tab !== 'compor' || e.target.closest('input,textarea,select,nav') || e.metaKey || e.ctrlKey) return;
+  const s = S.compor, b = s.bl[s.sel]; if (!b) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d) { e.preventDefault(); if (e.shiftKey) { b.w = Math.min(s.cols - b.c, Math.max(1, b.w + d[0])); b.h = Math.min(s.rows - b.r, Math.max(1, b.h + d[1])); } else { b.c += d[0]; b.r += d[1]; } draw(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); s.bl.splice(s.sel, 1); s.sel = -1; all(); }
+});
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

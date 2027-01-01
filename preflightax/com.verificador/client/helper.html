@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Verificador helper</title></head>
+<body>
+<script src="js/host-bridge.js"></script>
+<script>
+/* Verificador — ajudante invisível (só Illustrator).
+   Não abre nada sozinha: espera pelo evento com.verificador.open, disparado por
+   Ficheiro → Scripts → Abrir Verificador, e abre o painel. Serve de contorno
+   quando o menu Janela → Extensões está a cinzento. No InDesign não é preciso. */
+(function () {
+  var cs = new CSInterface();
+  function abrir(){ try { cs.requestOpenExtension('com.verificador.panel', ''); } catch (e) {} }
+  cs.addEventListener('com.verificador.open', function () { abrir(); });
+})();
+</script>
+</body></html>

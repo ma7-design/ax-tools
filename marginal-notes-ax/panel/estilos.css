@@ -1,0 +1,131 @@
+/* Cores vêm do tema do InDesign (claro ou escuro). Os valores a seguir só valem se o
+   InDesign não os fornecer. */
+:root {
+  --fundo: var(--uxp-host-background-color, #323232);
+  --texto: var(--uxp-host-text-color, #e6e6e6);
+  --borda: var(--uxp-host-border-color, #5a5a5a);
+  --realce: #2680eb;
+  --tam: var(--uxp-host-font-size, 12px);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-size: var(--tam);
+}
+
+/* Cabeçalho */
+#cabecalho {
+  flex: none;
+  padding: 12px 14px 10px 14px;
+  border-bottom: 1px solid var(--borda);
+}
+.cab-linha { display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; }
+#titulo { font-size: 15px; font-weight: bold; }
+#versao { opacity: 0.55; font-size: 11px; }
+#info { margin-top: 4px; opacity: 0.7; font-size: 11px; }
+
+/* Conteúdo com deslocamento */
+#conteudo { flex: 1; overflow-y: auto; padding: 4px 0 12px 0; }
+
+/* Secções */
+.sec { border-bottom: 1px solid var(--borda); }
+.sec-cab {
+  display: flex; flex-direction: row; align-items: center;
+  padding: 10px 14px; cursor: pointer;
+}
+.seta { width: 14px; margin-right: 8px; text-align: center; font-size: 14px; opacity: 0.6; }
+.sec-titulo { flex: 1; font-weight: bold; font-size: 12px; }
+.sec-corpo { display: none; padding: 0 14px 12px 14px; }
+.sec.aberta .sec-corpo { display: block; }
+
+/* Linhas de campos */
+.linha { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 7px; min-height: 24px; }
+.linha > label { flex: 1; opacity: 0.85; padding-right: 8px; }
+.ctl { display: flex; flex-direction: row; align-items: center; }
+.ctl input.num { width: 58px; text-align: right; }
+.ctl-sel { align-items: flex-start; }
+.sel { width: 128px; }
+.sel-botao {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 3px 6px; border: 1px solid var(--borda); border-radius: 4px; cursor: pointer; overflow: hidden;
+}
+.sel-botao.desativado { opacity: 0.4; cursor: default; border-color: #4a4a4a; }
+.sel-botao.desativado .sel-texto, .sel-botao.desativado .sel-seta { color: #777777; }
+.sel-texto { flex: 1; overflow: hidden; white-space: nowrap; }
+.sel-seta { margin-left: 4px; opacity: 0.7; }
+.sel-lista { max-height: 170px; overflow-y: auto; border: 1px solid var(--borda); border-radius: 4px; margin-top: 2px; }
+.sel-op { padding: 4px 6px; cursor: pointer; }
+.sel-op.ativo { background-color: var(--realce); color: #ffffff; }
+.unid { margin-left: 5px; width: 18px; opacity: 0.55; font-size: 11px; }
+.dica { opacity: 0.6; font-size: 11px; margin: -2px 0 8px 0; }
+.subtitulo { opacity: 0.6; font-size: 11px; margin: 10px 0 6px 0; }
+.chk { display: flex; flex-direction: row; align-items: center; margin-bottom: 7px; }
+.chk label { margin-left: 4px; }
+
+/* Controlo segmentado */
+.seg-grupo { display: flex; flex-direction: row; flex-wrap: wrap; margin: 0 -2px 4px -2px; }
+.seg {
+  flex: 1; text-align: center; margin: 2px; padding: 6px 4px;
+  border: 1px solid var(--borda); border-radius: 6px; cursor: pointer;
+  min-width: 70px;
+}
+.seg.ativo { background-color: var(--realce); border-color: var(--realce); color: #ffffff; }
+.seg.desativado { opacity: 0.4; }
+
+/* Listas (exceções e regras) */
+.item-lista {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 6px 8px; margin-bottom: 4px;
+  border: 1px solid var(--borda); border-radius: 6px;
+}
+.item-lista .txt { flex: 1; font-size: 11px; padding-right: 6px; }
+.vazio { opacity: 0.5; font-size: 11px; margin-bottom: 6px; }
+.texto-entrada { width: 100%; margin-bottom: 7px; }
+.bloco-entrada { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--borda); }
+
+/* Rodapé fixo */
+#rodape { flex: none; border-top: 1px solid var(--borda); padding: 10px 14px 12px 14px; }
+#estado { font-size: 11px; margin-bottom: 8px; min-height: 14px; }
+#estado .ok { opacity: 0.85; }
+#estado .aviso { color: #e68619; }
+#estado .erro { color: #e34850; }
+#estado .linha-estado { margin-bottom: 2px; }
+#botoes { display: flex; flex-direction: row; flex-wrap: wrap; margin: 0 -3px; }
+#botoes button { flex: 1; min-width: 80px; margin: 3px; }
+#botoes button#b-converter { background-color: var(--realce); border-color: var(--realce); color: #ffffff; }
+
+/* Predefinições */
+.pre-item {
+  display: flex; flex-direction: column; padding: 7px 9px; margin-bottom: 5px;
+  border: 1px solid var(--borda); border-radius: 6px; cursor: pointer;
+}
+.pre-nome { font-weight: bold; font-size: 12px; }
+.pre-desc { opacity: 0.65; font-size: 11px; margin-top: 2px; }
+.pre-apagar { opacity: 0.6; font-size: 11px; margin-top: 2px; text-decoration: underline; cursor: pointer; }
+
+/* Verificação para impressão */
+.res-impressao { margin-top: 8px; font-size: 11px; }
+.res-impressao .linha-estado { margin-bottom: 5px; }
+.res-impressao .ok { opacity: 0.85; }
+.res-impressao .aviso { color: #e68619; }
+.res-impressao .erro { color: #e34850; }
+
+/* Avisos recolhíveis */
+.estado-resumo { cursor: pointer; text-decoration: underline; }
+.estado-detalhe { max-height: 120px; overflow-y: auto; margin-top: 4px; }
+
+/* Crédito discreto no fundo do painel */
+#credito { text-align: center; font-size: 10px; opacity: 0.4; margin-top: 8px; letter-spacing: 0.5px; }
+
+/* Modo Simples / Avançada */
+.modo { padding: 10px 14px 4px 14px; }
+.modo-simples .so-avancado { display: none; }
