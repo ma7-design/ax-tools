@@ -1,4 +1,4 @@
-![AX TOOLS in black pixel letters on yellow](docs/ax-tools.png)
+![AX TOOLS in black pixel letters on fuchsia pink](docs/ax-tools.png)
 
 # Ax Tools
 
