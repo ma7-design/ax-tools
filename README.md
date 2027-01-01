@@ -1,3 +1,5 @@
+![AX TOOLS in black pixel letters on yellow](docs/ax-tools.png)
+
 # Ax Tools
 
 Scripts, panels and small web tools for graphic and editorial designers.
